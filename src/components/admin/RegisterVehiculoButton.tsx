@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Drawer, { FIELD, LABEL, BTN_PRIMARY } from "./Drawer";
-import { registerEntry } from "@/app/actions";
+import { registerEntry } from "@/app/porteria-actions";
 import { mensajeParaPersona } from "@/lib/errores";
 
 function Row({ children }: { children: React.ReactNode }) {

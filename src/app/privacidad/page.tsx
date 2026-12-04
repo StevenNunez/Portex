@@ -19,7 +19,7 @@ export default function PrivacidadPage() {
     >
       <Section n="01" title="Quién responde por estos datos">
         <P>
-          Portex es operado por <Strong>Teo Labs</Strong>, Santiago de Chile. Contacto para
+          Portex es operado por <Strong>Teo Labs</Strong>, desde La Serena, Chile. Contacto para
           cualquier tema de privacidad: <Mail />.
         </P>
         <P>

@@ -24,7 +24,7 @@ export interface AvisoVisible {
 
 const MONO: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10,
+  fontSize: 11,
   letterSpacing: "0.08em",
 };
 

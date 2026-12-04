@@ -24,7 +24,7 @@ export default function BotonCerrar({
       style={{
         background: "var(--px-paper)",
         border: "1px solid var(--px-line)",
-        borderRadius: 22,
+        borderRadius: 20,
         width: 44,
         height: 44,
         display: "flex",

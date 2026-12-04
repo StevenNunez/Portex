@@ -121,7 +121,7 @@ export default function TabsResidente({ activa, onCambiar, pendientes }: Props) 
                     borderRadius: 8,
                     background: "var(--px-mark, #E01B22)",
                     color: "white",
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: 700,
                     display: "flex",
                     alignItems: "center",

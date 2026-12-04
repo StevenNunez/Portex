@@ -20,7 +20,7 @@ import { cambiarCodigoEdificio } from "@/app/autoregistro-actions";
 
 const MONO: CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10,
+  fontSize: 11,
   letterSpacing: "0.08em",
   color: "var(--px-mid)",
 };
@@ -88,7 +88,7 @@ export default function CodigoEdificio({
 
   if (!codigo) {
     return (
-      <p style={{ margin: 0, fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.6 }}>
+      <p style={{ margin: 0, fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>
         No se pudo generar el código del edificio. Recarga la página; si sigue
         pasando, avísanos a portex@teolabs.app.
       </p>
@@ -97,7 +97,7 @@ export default function CodigoEdificio({
 
   return (
     <div>
-      <p style={{ margin: "0 0 18px", fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.65 }}>
+      <p style={{ margin: "0 0 18px", fontSize: 14, color: "var(--px-mid)", lineHeight: 1.65 }}>
         Imprime este cartel y pégalo en el ascensor o en la portería. El vecino lo
         escanea, deja su nombre y departamento, y{" "}
         <strong style={{ color: "var(--px-ink2)", fontWeight: 500 }}>el conserje aprueba</strong>{" "}
@@ -132,10 +132,10 @@ export default function CodigoEdificio({
               que decir de quién es a un metro de distancia. */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
             <IconMark size={22} />
-            <span style={{ fontWeight: 700, fontSize: 19, letterSpacing: "-0.04em" }}>Portex</span>
+            <span style={{ fontWeight: 700, fontSize: 20, letterSpacing: "-0.04em" }}>Portex</span>
           </div>
           <div style={MONO}>ACCESO A LA APP · {buildingName.toUpperCase()}</div>
-          <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.025em", margin: "6px 0 10px" }}>
+          <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.025em", margin: "6px 0 10px" }}>
             Escanea y pide tu acceso
           </div>
           <div style={{ fontSize: 13, color: "var(--px-mid)", marginBottom: 10, lineHeight: 1.55 }}>
@@ -181,7 +181,7 @@ export default function CodigoEdificio({
       </div>
 
       {confirmando && (
-        <p style={{ margin: "12px 0 0", fontSize: 12.5, color: "var(--px-alert)", lineHeight: 1.6 }}>
+        <p style={{ margin: "12px 0 0", fontSize: 13, color: "var(--px-alert)", lineHeight: 1.6 }}>
           Los carteles que ya estén pegados dejan de funcionar en el acto y hay que
           reimprimirlos. Hazlo solo si el código se filtró fuera del edificio.
         </p>

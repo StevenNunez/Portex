@@ -119,24 +119,24 @@ export default async function TurnosPage() {
                   key={s.id}
                   className="px-tabla-fila" style={{ "--cols": "130px 140px 1fr 140px 110px 110px", "--pad": "11px 20px", borderBottom: i < shifts.length - 1 ? "1px solid var(--px-line2)" : "none" } as CSSProperties}
                 >
-                  <span data-l="FECHA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5 }}>
+                  <span data-l="FECHA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12 }}>
                     {fmtDate(s.date)}
                   </span>
                   <div data-l="CONSERJE" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <div style={{ width: 26, height: 26, borderRadius: 13, background: "var(--px-line)", color: "var(--px-ink2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 600, flexShrink: 0 }}>
+                    <div style={{ width: 26, height: 26, borderRadius: 12, background: "var(--px-line)", color: "var(--px-ink2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 600, flexShrink: 0 }}>
                       {initials(s.staff.name)}
                     </div>
-                    <span style={{ fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.staff.name}</span>
+                    <span style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.staff.name}</span>
                   </div>
-                  <span data-l="UBICACIÓN" style={{ color: "var(--px-mid)", fontSize: 12.5 }}>{s.location ?? "—"}</span>
-                  <span data-l="HORARIO" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5, color: "var(--px-ink2)" }}>
+                  <span data-l="UBICACIÓN" style={{ color: "var(--px-mid)", fontSize: 13 }}>{s.location ?? "—"}</span>
+                  <span data-l="HORARIO" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-ink2)" }}>
                     {s.start_time.slice(0, 5)} – {s.end_time.slice(0, 5)}
                   </span>
                   <span data-l="TURNO" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
                     {SHIFT_LABEL[s.type] ?? s.type}
                   </span>
                   <span data-l="ESTADO">
-                    <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.06em", padding: "3px 7px", borderRadius: 4, color: STATUS_COLOR[s.status] ?? "var(--px-mid)", background: STATUS_BG[s.status] ?? "var(--px-line2)" }}>
+                    <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.06em", padding: "3px 7px", borderRadius: 4, color: STATUS_COLOR[s.status] ?? "var(--px-mid)", background: STATUS_BG[s.status] ?? "var(--px-line2)" }}>
                       {s.status.toUpperCase().replace("_", " ")}
                     </span>
                   </span>

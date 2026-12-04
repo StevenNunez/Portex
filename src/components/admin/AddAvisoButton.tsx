@@ -192,7 +192,7 @@ export default function AddAvisoButton({ unidades }: { unidades: string[] }) {
               <input type="checkbox" checked={notificar} onChange={(e) => setNotificar(e.target.checked)} />
               Mandar la notificación ahora
             </label>
-            <div style={{ fontSize: 11.5, color: "var(--px-mid)", marginTop: 6, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: "var(--px-mid)", marginTop: 6, lineHeight: 1.5 }}>
               Sin esto el aviso igual queda publicado en el portal y en la portería, pero
               nadie recibe nada en el teléfono.
             </div>

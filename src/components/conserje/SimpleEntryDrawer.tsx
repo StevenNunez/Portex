@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { registerEntry } from "@/app/actions";
+import { registerEntry } from "@/app/porteria-actions";
 import { IconSearch } from "@/components/icons";
 import type { ActivityItem, Resident } from "@/lib/mock-data";
 import type { AccessType } from "@/lib/database.types";
@@ -10,6 +10,7 @@ import { useFocusOnOpen, useResetOnOpen, atributosDeCajon } from "@/lib/drawer";
 import { NOTICE_CHIP, NOTICE_KINDS, type NoticeKind } from "@/lib/avisos-tipos";
 import BotonCerrar from "@/components/BotonCerrar";
 import { mensajeParaPersona } from "@/lib/errores";
+import { CAMPO_TACTIL } from "@/components/ui/estilos";
 
 export type EntryType = "entrega" | "provider";
 
@@ -47,15 +48,10 @@ function initials(name: string) {
 
 const MONO: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8,
+  fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8,
 };
 
-const FIELD_INPUT: React.CSSProperties = {
-  width: "100%", padding: "12px 16px", fontSize: 15,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  background: "white", border: "1px solid var(--px-line)",
-  borderRadius: 10, outline: "none", color: "var(--px-ink)",
-};
+const FIELD_INPUT: React.CSSProperties = CAMPO_TACTIL;
 
 const DRAWER: React.CSSProperties = {
   position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 50,
@@ -399,7 +395,7 @@ export default function SimpleEntryDrawer({ type, open, onClose, onRegistered, r
           {/* ── Unit step ── */}
           {step === "unit" && (
             <div style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
-              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 10 }}>
+              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 10 }}>
                 ¿A QUÉ UNIDAD?
               </div>
               <label style={{ display: "flex", alignItems: "center", gap: 10, padding: "11px 14px", background: "white", border: "1px solid var(--px-line)", borderRadius: 10, marginBottom: 12 }}>
@@ -462,9 +458,9 @@ export default function SimpleEntryDrawer({ type, open, onClose, onRegistered, r
           {step === "confirm" && (
             <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <div style={{ background: "var(--px-paper)", border: "1px solid var(--px-line)", borderRadius: 14, padding: "18px 20px", marginBottom: 16 }}>
-                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 14 }}>CONFIRMAR {contextPrefix.toUpperCase()}</div>
+                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 14 }}>CONFIRMAR {contextPrefix.toUpperCase()}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-                  <div style={{ width: 42, height: 42, borderRadius: 21, background: "var(--px-ink)", color: "var(--px-bone)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 600, flexShrink: 0 }}>
+                  <div style={{ width: 42, height: 42, borderRadius: 20, background: "var(--px-ink)", color: "var(--px-bone)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 600, flexShrink: 0 }}>
                     {initials(who)}
                   </div>
                   <div>
@@ -474,12 +470,12 @@ export default function SimpleEntryDrawer({ type, open, onClose, onRegistered, r
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, paddingTop: 14, borderTop: "1px solid var(--px-line)" }}>
                   <div>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", marginBottom: 4 }}>UNIDAD</div>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginBottom: 4 }}>UNIDAD</div>
                     <div style={{ fontWeight: 600, fontSize: 15 }}>{selectedResident?.unit ?? "Área común"}</div>
                     {selectedResident?.name && <div style={{ fontSize: 12, color: "var(--px-mid)" }}>{selectedResident.name}</div>}
                   </div>
                   <div>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", marginBottom: 4 }}>HORA</div>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginBottom: 4 }}>HORA</div>
                     <div style={{ fontWeight: 600, fontSize: 15, fontFamily: "var(--font-jetbrains-mono)" }}>{nowTime()}</div>
                   </div>
                 </div>
@@ -497,7 +493,7 @@ export default function SimpleEntryDrawer({ type, open, onClose, onRegistered, r
 
               <div style={{ flex: 1 }} />
               {saveError && (
-                <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 13.5, color: "var(--px-alert)" }}>
+                <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 14, color: "var(--px-alert)" }}>
                   {saveError}
                 </div>
               )}

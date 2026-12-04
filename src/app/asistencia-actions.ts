@@ -15,6 +15,7 @@ import {
   type ShiftLite,
 } from "@/lib/asistencia";
 import { fallo } from "@/lib/errores-servidor";
+import { esAdmin, puedePorteria } from "@/lib/permisos";
 
 /**
  * Marcaje de asistencia del personal.
@@ -54,7 +55,7 @@ async function refrescarPantallas() {
 export async function markAttendanceByRut(rut: string): Promise<MarcaResult> {
   const ctx = await getUserContext();
   if (!ctx) return { ok: false, error: "Sesión expirada. Vuelve a entrar." };
-  if (ctx.role !== "conserje" && ctx.role !== "admin") {
+  if (!puedePorteria(ctx.role)) {
     return { ok: false, error: "El marcaje se hace en la tablet de portería." };
   }
   if (!ctx.buildingId) return { ok: false, error: "Edificio no encontrado" };
@@ -130,7 +131,7 @@ export async function closeAttendanceAsAdmin(input: {
   note?: string;
 }): Promise<{ ok: boolean; error?: string }> {
   const ctx = await getUserContext();
-  if (!ctx || ctx.role !== "admin") {
+  if (!ctx || !esAdmin(ctx.role)) {
     return { ok: false, error: "Solo el administrador puede cerrar una jornada" };
   }
   if (!ctx.buildingId) return { ok: false, error: "Edificio no encontrado" };

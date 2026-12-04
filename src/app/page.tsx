@@ -211,7 +211,7 @@ function Hero() {
 
       {/* Badges */}
       <div style={{ display: "flex", justifyContent: "center", gap: 20, flexWrap: "wrap" }}>
-        {["Sin tarjeta de crédito", "Listo en 5 minutos", "Importa tu padrón"].map((t) => (
+        {["Sin tarjeta de crédito", "Sin instalar nada", "Importa tu padrón desde Excel"].map((t) => (
           <span
             key={t}
             style={{
@@ -278,8 +278,8 @@ function MockupConserje() {
               <div key={c} style={{ width: 10, height: 10, borderRadius: "50%", background: c }} />
             ))}
           </div>
-          <span style={{ ...MONO, fontSize: 11 }}>portex.app/conserje</span>
-          <span style={{ ...MONO, fontSize: 10, marginLeft: "auto" }}>Mirador del Parque · TURNO 14:00 · Rodrigo Espinoza</span>
+          <span style={{ ...MONO, fontSize: 11 }}>portex.teolabs.app/conserje</span>
+          <span style={{ ...MONO, fontSize: 11, marginLeft: "auto" }}>Mirador del Parque · TURNO 14:00 · Rodrigo Espinoza</span>
         </div>
 
         {/* Tiles: lo que el conserje ve al llegar al turno */}
@@ -306,25 +306,41 @@ function MockupConserje() {
                 >
                   {t.label}
                 </div>
-                <div style={{ ...MONO, fontSize: 10 }}>{t.hint.toUpperCase()}</div>
+                <div style={{ ...MONO, fontSize: 11 }}>{t.hint.toUpperCase()}</div>
               </div>
             ))}
           </div>
-          <div
-            style={{
-              marginTop: 10,
-              border: `1px solid rgba(248,113,113,0.25)`,
-              borderRadius: 12,
-              padding: "14px 16px",
-              display: "flex",
-              alignItems: "baseline",
-              justifyContent: "space-between",
-            }}
-          >
-            <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.03em", color: INK_DIM }}>
-              Salida
-            </span>
-            <span style={{ ...MONO, fontSize: 10 }}>7 PERSONAS ADENTRO</span>
+          <div className="px-grid" style={{ "--cols": "1fr 1fr", "--gap": "10px", "--cols-movil": "1fr", marginTop: 10 } as CSSProperties}>
+            <div
+              style={{
+                border: `1px solid ${BORDER}`,
+                borderRadius: 12,
+                padding: "14px 16px",
+                display: "flex",
+                alignItems: "baseline",
+                justifyContent: "space-between",
+              }}
+            >
+              <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.03em", color: INK_DIM }}>
+                Escanear
+              </span>
+              <span style={{ ...MONO, fontSize: 11 }}>PASE CON QR</span>
+            </div>
+            <div
+              style={{
+                border: `1px solid rgba(248,113,113,0.25)`,
+                borderRadius: 12,
+                padding: "14px 16px",
+                display: "flex",
+                alignItems: "baseline",
+                justifyContent: "space-between",
+              }}
+            >
+              <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.03em", color: INK_DIM }}>
+                Salida
+              </span>
+              <span style={{ ...MONO, fontSize: 11 }}>7 PERSONAS ADENTRO</span>
+            </div>
           </div>
         </div>
 
@@ -344,7 +360,7 @@ function MockupConserje() {
               <span style={{ ...MONO, fontSize: 12, color: INK_FAINT, flexShrink: 0, width: 34 }}>{e.time}</span>
               <span
                 style={{
-                  fontSize: 10,
+                  fontSize: 11,
                   fontWeight: 700,
                   letterSpacing: "0.06em",
                   color: typeColor[e.type] ?? INK_FAINT,
@@ -357,7 +373,7 @@ function MockupConserje() {
               </span>
               <span style={{ fontSize: 13, color: INK_DIM, flex: 1, letterSpacing: "-0.01em" }}>{e.desc}</span>
               {e.unit && (
-                <span style={{ ...MONO, fontSize: 10, color: INK_FAINT, flexShrink: 0 }}>{e.unit}</span>
+                <span style={{ ...MONO, fontSize: 11, color: INK_FAINT, flexShrink: 0 }}>{e.unit}</span>
               )}
             </div>
           ))}
@@ -434,11 +450,11 @@ function ComoFunciona() {
     {
       tag: "SUPERFICIE / CONSERJE",
       title: "“Su RUT, por favor”.",
-      desc: "Cuatro botones grandes y un campo. El RUT es la identidad: si la persona ya vino antes, aparece su nombre y el departamento al que va. Un toque y entra.",
+      desc: "Cinco botones grandes y un campo. El RUT es la identidad: si la persona ya vino antes, aparece su nombre y el departamento al que va. Un toque y entra.",
       bullets: [
         "Reconoce al visitante frecuente por su RUT",
         "Avisa al departamento y espera la respuesta",
-        "Encomiendas pendientes y quién las retiró",
+        "Escanea el pase QR que mandó el residente",
       ],
     },
     {
@@ -446,8 +462,8 @@ function ComoFunciona() {
       title: "Mira el edificio en una pantalla.",
       desc: "Movimiento del día, padrón completo, turnos del personal y la bitácora entera. Una vista, todo el edificio.",
       bullets: [
-        "Padrón importado desde Excel",
-        "Turnos del personal con horas y costo",
+        "Padrón importado y exportado en Excel",
+        "Turnos y asistencia del personal, con horas y atrasos",
         "Bitácora con quién autorizó cada ingreso",
       ],
     },
@@ -517,16 +533,20 @@ function Modulos() {
     { title: "Control de acceso", desc: "Visitas, entregas, proveedores, salidas y bitácora." },
     { title: "Citófono digital", desc: "Aviso al departamento y autorización desde el teléfono." },
     { title: "Padrón de residentes", desc: "Multi-torre, integrantes del hogar, importado de Excel." },
-    { title: "Turnos del personal", desc: "Calendario, horas trabajadas y costo estimado." },
-    { title: "Encomiendas", desc: "Pendientes de retiro y registro de quién las retiró." },
-    { title: "Reportes", desc: "Movimiento del edificio con filtros por tipo y fecha." },
+    { title: "Turnos y ficha del personal", desc: "Quién trabaja cuándo y dónde, con su ficha y contacto de emergencia." },
+    { title: "Encomiendas", desc: "El residente la ve en su app y se entrega contra código o QR: queda quién se la llevó." },
+    { title: "Reportes", desc: "Movimiento de los últimos 7, 30 o 90 días, descargable en Excel." },
     { title: "Estacionamientos", desc: "De residente y de visita, con estado ocupado o libre." },
     { title: "Pase con QR", desc: "El residente lo manda a su visita y en portería se escanea o se dicta." },
     { title: "Asistencia del personal", desc: "Jardinero, aseo y mantención marcan con su RUT; horas y atrasos." },
+    { title: "Avisos del edificio", desc: "Cortes de agua, ascensor en mantención: le llega a cada residente en su teléfono." },
+    { title: "Vehículos y visitantes frecuentes", desc: "Patentes registradas y quién viene seguido, para no preguntar dos veces." },
+    { title: "Alta con cartel QR", desc: "Un cartel en el ascensor: el vecino se registra solo y el conserje lo aprueba." },
   ];
   const roadmap = [
     { eta: "EN EL PLAN", title: "Multi-edificio", desc: "Varias comunidades desde una sola cuenta." },
-    { eta: "EN EL PLAN", title: "Aseo y mantención", desc: "Pauta semanal, checklists, evidencia." },
+    { eta: "EN EL PLAN", title: "Aseo, jardinería y mantención", desc: "Pauta semanal, checklists, evidencia." },
+    { eta: "EN EL PLAN", title: "Portería sin internet", desc: "Seguir registrando si se corta la conexión y sincronizar al volver." },
   ];
   return (
     <section id="modulos" style={{ maxWidth: 1040, margin: "0 auto", padding: "0 clamp(18px, 5vw, 40px) 80px" }}>
@@ -537,7 +557,8 @@ function Modulos() {
           Terminas operando todo el condominio.
         </h2>
         <p style={{ fontSize: 15, color: INK_DIM, lineHeight: 1.65, maxWidth: 560, margin: "0 0 48px" }}>
-          Los módulos comparten residentes, personal y datos — instala lo que necesites cuando lo necesites.
+          Los módulos comparten residentes, personal y datos, y vienen todos incluidos en cualquier plan.
+          Lo que dice “En el plan” todavía no está: lo estamos construyendo.
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
@@ -546,7 +567,7 @@ function Modulos() {
               <div
                 style={{
                   ...MONO,
-                  fontSize: 10,
+                  fontSize: 11,
                   color: "#4ade80",
                   marginBottom: 12,
                   background: "rgba(74,222,128,0.08)",
@@ -565,7 +586,7 @@ function Modulos() {
           ))}
           {roadmap.map((m) => (
             <div key={m.title} style={{ ...CARD, opacity: 0.6 }}>
-              <div style={{ ...MONO, fontSize: 10, marginBottom: 12 }}>{m.eta}</div>
+              <div style={{ ...MONO, fontSize: 11, marginBottom: 12 }}>{m.eta}</div>
               <div style={{ fontWeight: 600, fontSize: 14, letterSpacing: "-0.02em", color: INK, marginBottom: 6 }}>
                 {m.title}
               </div>
@@ -626,7 +647,7 @@ function Garantias() {
               <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em", color: INK, marginBottom: 8 }}>
                 {p.titulo}
               </div>
-              <div style={{ fontSize: 13.5, color: INK_DIM, lineHeight: 1.6 }}>{p.desc}</div>
+              <div style={{ fontSize: 14, color: INK_DIM, lineHeight: 1.6 }}>{p.desc}</div>
             </div>
           ))}
         </div>
@@ -664,7 +685,7 @@ function Precios() {
         "Todo lo del plan Esencial",
         "Multi-torre en un mismo condominio",
         "Padrón importado desde Excel",
-        "Turnos del personal con horas y costo",
+        "Turnos y asistencia del personal",
       ],
       cta: "Empezar gratis",
       href: "/register",
@@ -711,7 +732,7 @@ function Precios() {
         >
           <span style={{ color: "#4ade80", fontWeight: 600 }}>Los primeros 30 días van por nuestra cuenta.</span>{" "}
           Sin tarjeta para empezar y sin permanencia: si al mes no te sirve, exportas tus datos y
-          cierras la cuenta.
+          cerramos la cuenta.
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 12 }}>
@@ -734,7 +755,7 @@ function Precios() {
                     transform: "translateX(-50%)",
                     background: INK,
                     color: BG,
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: 700,
                     letterSpacing: "0.08em",
                     padding: "4px 14px",
@@ -813,7 +834,7 @@ function FAQ() {
     },
     {
       q: "¿Cómo se entrena al conserje nuevo?",
-      a: "La pantalla de portería son cuatro botones grandes: Visita, Entrega, Proveedor y Salida. El flujo empieza pidiendo el RUT, y si la persona ya vino antes aparece su nombre y el departamento al que va. En la práctica se explica en cinco minutos.",
+      a: "La pantalla de portería son cinco botones grandes: Visita, Entrega, Proveedor, Salida y Escanear (para el pase QR). El flujo empieza pidiendo el RUT, y si la persona ya vino antes aparece su nombre y el departamento al que va. En la práctica se explica en cinco minutos.",
     },
     {
       q: "¿Y si se cae internet en la portería?",
@@ -924,7 +945,7 @@ function Accesos() {
               <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.03em", color: INK, marginBottom: 8 }}>
                 {p.pantalla}
               </div>
-              <p style={{ fontSize: 13.5, color: INK_DIM, lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
+              <p style={{ fontSize: 14, color: INK_DIM, lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
             </div>
           ))}
         </div>
@@ -1013,7 +1034,7 @@ function CTAFinal() {
             letterSpacing: "-0.02em",
           }}
         >
-          Hablar con ventas
+          Escríbenos
         </a>
       </div>
     </section>
@@ -1078,7 +1099,7 @@ function Footer() {
             </div>
             <div style={{ fontSize: 12, color: INK_FAINT, lineHeight: 1.6 }}>
               Control de acceso y operaciones para condominios.
-              <br />Hecho en Santiago, Chile.
+              <br />Hecho en La Serena, Chile.
             </div>
           </div>
 
@@ -1114,7 +1135,7 @@ function Footer() {
           }}
         >
           <span style={{ ...MONO, fontSize: 11 }}>
-            © 2026 PORTEX · UN PRODUCTO DE TEO LABS · SANTIAGO, CHILE
+            © 2026 PORTEX · UN PRODUCTO DE TEO LABS · LA SERENA, CHILE
           </span>
           <span
             style={{

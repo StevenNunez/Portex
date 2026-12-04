@@ -8,7 +8,7 @@ import { getParkingSummary } from "@/lib/parking";
 import { getPresentStaff } from "@/lib/asistencia";
 import { getActiveNotices } from "@/lib/avisos";
 import { solicitudesPendientes } from "@/lib/autoregistro";
-import { registerConserjeArrival } from "@/app/actions";
+import { registerConserjeArrival } from "@/app/personal-actions";
 import type { ActivityItem, Resident, FrequentVisitor } from "@/lib/mock-data";
 
 export const revalidate = 0;

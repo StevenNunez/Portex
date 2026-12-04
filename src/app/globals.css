@@ -212,7 +212,7 @@ img, svg, video, canvas {
   align-items: center;
   padding: var(--pad, 10px clamp(16px, 4vw, 32px));
   font-family: var(--font-jetbrains-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--px-mid);
   background: var(--px-paper);
@@ -244,9 +244,9 @@ img, svg, video, canvas {
     content: attr(data-l);
     display: block;
     font-family: var(--font-jetbrains-mono);
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.08em;
-    color: var(--px-mid2);
+    color: var(--px-mid);
     margin-bottom: 1px;
   }
   .px-tabla-fila {

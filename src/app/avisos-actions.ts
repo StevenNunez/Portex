@@ -10,6 +10,7 @@ import {
   type NoticeKind,
 } from "@/lib/avisos";
 import { fallo } from "@/lib/errores-servidor";
+import { esAdmin } from "@/lib/permisos";
 
 /**
  * Avisos del edificio.
@@ -47,7 +48,7 @@ export async function crearAviso(input: {
   notificar?: boolean;
 }): Promise<{ ok: boolean; error?: string; avisados?: number }> {
   const ctx = await getUserContext();
-  if (!ctx || ctx.role !== "admin") {
+  if (!ctx || !esAdmin(ctx.role)) {
     return { ok: false, error: "Solo el administrador puede publicar avisos" };
   }
   if (!ctx.buildingId) return { ok: false, error: "Edificio no encontrado" };
@@ -114,7 +115,7 @@ export async function crearAviso(input: {
 /** Se suspendió el corte, o el aviso se publicó con un error. */
 export async function cancelarAviso(id: string): Promise<{ ok: boolean; error?: string }> {
   const ctx = await getUserContext();
-  if (!ctx || ctx.role !== "admin") {
+  if (!ctx || !esAdmin(ctx.role)) {
     return { ok: false, error: "Solo el administrador puede cancelar avisos" };
   }
   if (!ctx.buildingId) return { ok: false, error: "Edificio no encontrado" };

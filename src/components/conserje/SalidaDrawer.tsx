@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { registerEntry } from "@/app/actions";
+import { registerEntry } from "@/app/porteria-actions";
 import { IconSearch } from "@/components/icons";
 import { useFocusOnOpen, useResetOnOpen, atributosDeCajon } from "@/lib/drawer";
 import type { ActivityItem } from "@/lib/mock-data";
@@ -158,7 +158,7 @@ export default function SalidaDrawer({ open, onClose, onRegistered, recentActivi
               {/* Recent entries list */}
               {filtered.length > 0 ? (
                 <>
-                  <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>
+                  <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>
                     INGRESOS RECIENTES
                   </div>
                   <div style={{ flex: 1, overflow: "auto", display: "flex", flexDirection: "column", gap: 6 }}>
@@ -192,7 +192,7 @@ export default function SalidaDrawer({ open, onClose, onRegistered, recentActivi
 
               {/* Manual name fallback */}
               <div style={{ marginTop: 14 }}>
-                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>
+                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>
                   O INGRESA EL NOMBRE MANUALMENTE
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
@@ -212,7 +212,7 @@ export default function SalidaDrawer({ open, onClose, onRegistered, recentActivi
                   </button>
                 </div>
                 {saveError && (
-                  <div role="alert" style={{ marginTop: 10, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 13.5, color: "var(--px-alert)" }}>
+                  <div role="alert" style={{ marginTop: 10, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 14, color: "var(--px-alert)" }}>
                     {saveError}
                   </div>
                 )}
@@ -225,7 +225,7 @@ export default function SalidaDrawer({ open, onClose, onRegistered, recentActivi
             <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <div style={{ background: "var(--px-paper)", border: "1px solid var(--px-line)", borderRadius: 14, padding: "18px 20px", marginBottom: 16 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-                  <div style={{ width: 42, height: 42, borderRadius: 21, background: "var(--px-alert)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 600, flexShrink: 0 }}>
+                  <div style={{ width: 42, height: 42, borderRadius: 20, background: "var(--px-alert)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 600, flexShrink: 0 }}>
                     {initials(selected.who)}
                   </div>
                   <div>
@@ -235,11 +235,11 @@ export default function SalidaDrawer({ open, onClose, onRegistered, recentActivi
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", paddingTop: 14, borderTop: "1px solid var(--px-line)", gap: 12 }}>
                   <div>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", marginBottom: 4 }}>SALIDA</div>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginBottom: 4 }}>SALIDA</div>
                     <div style={{ fontWeight: 600, fontSize: 15, color: "var(--px-alert)" }}>SALIDA</div>
                   </div>
                   <div>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", marginBottom: 4 }}>HORA</div>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginBottom: 4 }}>HORA</div>
                     <div style={{ fontWeight: 600, fontSize: 15, fontFamily: "var(--font-jetbrains-mono)" }}>{nowTime()}</div>
                   </div>
                 </div>
@@ -247,7 +247,7 @@ export default function SalidaDrawer({ open, onClose, onRegistered, recentActivi
 
               <div style={{ flex: 1 }} />
               {saveError && (
-                <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 13.5, color: "var(--px-alert)" }}>
+                <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 14, color: "var(--px-alert)" }}>
                   {saveError}
                 </div>
               )}

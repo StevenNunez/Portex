@@ -64,7 +64,7 @@ export default function Image() {
 
         {/* Pie */}
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ display: "flex", width: 10, height: 10, borderRadius: 5, background: ROJO }} />
+          <div style={{ display: "flex", width: 10, height: 10, borderRadius: 6, background: ROJO }} />
           <div style={{ display: "flex", fontSize: 24, color: GRIS, letterSpacing: "0.06em" }}>
             PORTEX.TEOLABS.APP
           </div>

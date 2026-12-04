@@ -140,7 +140,7 @@ export default function InvitarResidentesButton({ rows }: { rows: ResidentRow[] 
 
             {resultado.fallidas.length > 0 && (
               <div style={{ marginBottom: 18 }}>
-                <div style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", color: "var(--px-alert)", marginBottom: 8 }}>
+                <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.08em", color: "var(--px-alert)", marginBottom: 8 }}>
                   {resultado.fallidas.length} NO SE PUDIERON ENVIAR
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 220, overflow: "auto" }}>
@@ -148,7 +148,7 @@ export default function InvitarResidentesButton({ rows }: { rows: ResidentRow[] 
                     <div
                       key={i}
                       style={{
-                        fontSize: 12.5, padding: "8px 10px", borderRadius: 7,
+                        fontSize: 13, padding: "8px 10px", borderRadius: 8,
                         background: "oklch(0.97 0.03 28)", border: "1px solid oklch(0.9 0.08 28)",
                       }}
                     >
@@ -212,14 +212,14 @@ export default function InvitarResidentesButton({ rows }: { rows: ResidentRow[] 
                       title={r.name}
                       style={{
                         fontFamily: MONO, fontSize: 11, padding: "3px 7px",
-                        borderRadius: 5, background: "var(--px-line2)", color: "var(--px-ink2)",
+                        borderRadius: 6, background: "var(--px-line2)", color: "var(--px-ink2)",
                       }}
                     >
                       {r.unit_code}
                     </span>
                   ))}
                 </div>
-                <p style={{ margin: "10px 0 0", fontSize: 12.5, color: "var(--px-mid)", lineHeight: 1.6 }}>
+                <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--px-mid)", lineHeight: 1.6 }}>
                   Para incluirlos, agrégales el correo en la columna Contacto —o vuelve a
                   importar el padrón con la columna Correo llena— y repite esto.
                 </p>
@@ -255,7 +255,7 @@ export default function InvitarResidentesButton({ rows }: { rows: ResidentRow[] 
             </button>
 
             {cargando && (
-              <p style={{ margin: "12px 0 0", fontSize: 12.5, color: "var(--px-mid)", lineHeight: 1.6, textAlign: "center" }}>
+              <p style={{ margin: "12px 0 0", fontSize: 13, color: "var(--px-mid)", lineHeight: 1.6, textAlign: "center" }}>
                 Van de a uno, con una pausa entre correo y correo para no chocar con el
                 límite del servidor. No cierres esta ventana.
               </p>

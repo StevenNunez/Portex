@@ -3,6 +3,7 @@ import { getResidents } from "@/lib/db";
 import { getPerfilesResumen } from "@/lib/perfil";
 import { getUserContext } from "@/lib/user-context";
 import AddResidenteButton from "@/components/admin/AddResidenteButton";
+import ExportPadronButton from "@/components/admin/ExportPadronButton";
 import ImportResidentesButton from "@/components/admin/ImportResidentesButton";
 import InvitarResidentesButton from "@/components/admin/InvitarResidentesButton";
 import ResidentesClient from "./ResidentesClient";
@@ -40,6 +41,7 @@ export default async function ResidentesPage({
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {isAdmin && <InvitarResidentesButton rows={rows} />}
+            {isAdmin && <ExportPadronButton rows={rows} buildingName={ctx.buildingName} />}
             <ImportResidentesButton />
             <AddResidenteButton />
           </div>

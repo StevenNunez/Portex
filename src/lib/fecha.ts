@@ -40,13 +40,19 @@ function offsetHours(now: Date): number {
  * contra `recorded_at` (que es timestamptz).
  */
 export function startOfTodayUtc(now: Date = new Date()): string {
-  return startOfDayUtc(todayInChile(now), now);
+  return startOfDayUtc(todayInChile(now));
 }
 
-/** Lo mismo para una fecha "YYYY-MM-DD" cualquiera. */
-export function startOfDayUtc(date: string, now: Date = new Date()): string {
+/**
+ * Lo mismo para una fecha "YYYY-MM-DD" cualquiera.
+ *
+ * El desfase se mide en esa fecha, no hoy: un turno de julio (UTC−4) visto
+ * en noviembre (UTC−3) quedaba corrido una hora, y con él el atraso.
+ */
+export function startOfDayUtc(date: string): string {
   const [y, m, d] = date.split("-").map(Number);
-  const utc = Date.UTC(y, m - 1, d, offsetHours(now), 0, 0);
+  const mediodia = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  const utc = Date.UTC(y, m - 1, d, offsetHours(mediodia), 0, 0);
   return new Date(utc).toISOString();
 }
 

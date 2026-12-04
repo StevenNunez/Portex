@@ -38,7 +38,7 @@ export default function FreeParkingButton({
 
   if (error) {
     return (
-      <div style={{ fontSize: 11.5, color: "var(--px-alert)" }}>{error}</div>
+      <div style={{ fontSize: 12, color: "var(--px-alert)" }}>{error}</div>
     );
   }
 
@@ -49,7 +49,7 @@ export default function FreeParkingButton({
       disabled={loading}
       style={{
         width: "100%", padding: "8px 10px", borderRadius: 8,
-        fontSize: 12.5, fontWeight: 500,
+        fontSize: 13, fontWeight: 500,
         fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
         cursor: loading ? "default" : "pointer",
         border: `1px solid ${armed ? "var(--px-alert)" : "var(--px-line)"}`,

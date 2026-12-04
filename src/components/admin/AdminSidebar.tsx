@@ -111,7 +111,7 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
         <span style={{ fontWeight: 600, fontSize: 15, letterSpacing: "-0.02em" }}>Portex</span>
         <span
           style={{
-            fontFamily: "var(--font-jetbrains-mono)", fontSize: 10,
+            fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
             color: "var(--px-mid)", flex: 1, minWidth: 0,
             whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
             textAlign: "right",
@@ -145,7 +145,7 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <IconMark size={18} />
           <span style={{ fontWeight: 600, fontSize: 16, letterSpacing: "-0.02em" }}>Portex</span>
-          <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", marginLeft: 4 }}>
+          <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginLeft: 4 }}>
             /ADMIN
           </span>
         </div>
@@ -174,13 +174,13 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
           <div style={{ flex: 1, minWidth: 0 }}>
             <div
               style={{
-                fontSize: 12.5, fontWeight: 500,
+                fontSize: 13, fontWeight: 500,
                 whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
               }}
             >
               {displayName}
             </div>
-            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", marginTop: 1 }}>
+            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginTop: 1 }}>
               {unitsTotal != null ? `${unitsTotal.toLocaleString("es-CL")} unidades` : "Configurando…"}
             </div>
           </div>
@@ -200,7 +200,7 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
               <div
                 key={"s" + i}
                 style={{
-                  fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5,
+                  fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                   letterSpacing: "0.1em", color: "var(--px-mid)",
                   padding: i === 0 ? "4px 12px 6px" : "14px 12px 6px",
                 }}
@@ -219,14 +219,14 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
                 key={n.id}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
-                  padding: "7px 12px", borderRadius: 7,
+                  padding: "7px 12px", borderRadius: 8,
                   color: "var(--px-mid)", fontSize: 13,
                 }}
               >
                 <span>{n.label}</span>
                 <span
                   style={{
-                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 9,
+                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                     letterSpacing: "0.08em", padding: "2px 6px", borderRadius: 4,
                     color: "var(--px-mid)", background: "var(--px-paper)",
                     border: "1px solid var(--px-line2)",
@@ -245,7 +245,7 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
               onClick={() => setAbierto(false)}
               style={{
                 display: "flex", alignItems: "center", justifyContent: "space-between",
-                padding: "7px 12px", borderRadius: 7,
+                padding: "7px 12px", borderRadius: 8,
                 background: active ? "var(--px-ink)" : "transparent",
                 color: active ? "var(--px-bone)" : "var(--px-ink2)",
                 fontSize: 13, fontWeight: active ? 500 : 400,
@@ -256,7 +256,7 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
               {"hint" in n && n.hint && (
                 <span
                   style={{
-                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 10,
+                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                     color: active ? "oklch(0.92 0.005 60)" : "var(--px-mid)",
                   }}
                 >
@@ -277,7 +277,7 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
       >
         <div
           style={{
-            width: 30, height: 30, borderRadius: 15, flexShrink: 0,
+            width: 30, height: 30, borderRadius: 16, flexShrink: 0,
             background: "var(--px-line)", color: "var(--px-ink2)",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 11, fontWeight: 600,
@@ -288,13 +288,13 @@ export default function AdminSidebar({ buildingName, unitsTotal, staffName, role
         <div style={{ flex: 1, minWidth: 0 }}>
           <div
             style={{
-              fontSize: 12.5, fontWeight: 500,
+              fontSize: 13, fontWeight: 500,
               whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
             }}
           >
             {staffName}
           </div>
-          <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)" }}>
+          <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
             {roleLabel(role)}
           </div>
         </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Drawer, { FIELD, LABEL, BTN_PRIMARY } from "./Drawer";
-import { registerEntry } from "@/app/actions";
+import { registerEntry } from "@/app/porteria-actions";
 import { mensajeParaPersona } from "@/lib/errores";
 
 function Row({ children }: { children: React.ReactNode }) {
@@ -78,7 +78,7 @@ export default function RegisterEncomiendaButton() {
             <input value={context} onChange={(e) => setContext(e.target.value)}
               placeholder="Ej: caja grande, sobre acolchado" style={FIELD} /></label>
           </Row>
-          <div style={{ fontSize: 11.5, color: "var(--px-mid)", margin: "-6px 0 16px", lineHeight: 1.5 }}>
+          <div style={{ fontSize: 12, color: "var(--px-mid)", margin: "-6px 0 16px", lineHeight: 1.5 }}>
             Al residente le llega el aviso con su código de retiro.
           </div>
 

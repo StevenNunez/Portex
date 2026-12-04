@@ -3,18 +3,9 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { pedirAcceso } from "@/app/autoregistro-actions";
+import { CAMPO_TACTIL } from "@/components/ui/estilos";
 
-const CAMPO: CSSProperties = {
-  width: "100%",
-  padding: "11px 14px",
-  fontSize: 15,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 9,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-};
+const CAMPO: CSSProperties = CAMPO_TACTIL;
 
 const ETIQUETA: CSSProperties = {
   display: "block",
@@ -70,7 +61,7 @@ export default function FormularioAcceso({
         >
           ✓
         </div>
-        <h2 style={{ margin: "0 0 10px", fontSize: 19, fontWeight: 700, letterSpacing: "-0.03em" }}>
+        <h2 style={{ margin: "0 0 10px", fontSize: 20, fontWeight: 700, letterSpacing: "-0.03em" }}>
           Listo, quedó pedido
         </h2>
         <p style={{ margin: 0, fontSize: 14, color: "var(--px-mid)", lineHeight: 1.65 }}>
@@ -78,7 +69,7 @@ export default function FormularioAcceso({
           haga te llega un correo a <strong style={{ color: "var(--px-ink)" }}>{email}</strong>{" "}
           para crear tu contraseña.
         </p>
-        <p style={{ margin: "14px 0 0", fontSize: 12.5, color: "var(--px-mid)", lineHeight: 1.6 }}>
+        <p style={{ margin: "14px 0 0", fontSize: 13, color: "var(--px-mid)", lineHeight: 1.6 }}>
           Si no llega, pregúntale al conserje — es él quien aprueba.
         </p>
       </div>

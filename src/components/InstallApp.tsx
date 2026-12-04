@@ -146,7 +146,7 @@ export default function InstallApp() {
           style={{
             width: 42,
             height: 42,
-            borderRadius: 11,
+            borderRadius: 12,
             background: "#080808",
             border: "1px solid rgba(255,255,255,0.12)",
             display: "flex",
@@ -160,10 +160,10 @@ export default function InstallApp() {
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 14.5, fontWeight: 600, color: "#F9F7F4", letterSpacing: "-0.02em" }}>
+          <div style={{ fontSize: 15, fontWeight: 600, color: "#F9F7F4", letterSpacing: "-0.02em" }}>
             Tenla en el teléfono
           </div>
-          <div style={{ fontSize: 12.5, color: "#8B867F", lineHeight: 1.45, marginTop: 2 }}>
+          <div style={{ fontSize: 13, color: "#8B867F", lineHeight: 1.45, marginTop: 2 }}>
             {estado === "ios" ? (
               <>
                 Toca <strong style={{ color: "#C9C4BC" }}>Compartir</strong> y luego{" "}
@@ -187,7 +187,7 @@ export default function InstallApp() {
               border: "none",
               borderRadius: 10,
               font: "inherit",
-              fontSize: 13.5,
+              fontSize: 14,
               fontWeight: 600,
               letterSpacing: "-0.01em",
               cursor: "pointer",

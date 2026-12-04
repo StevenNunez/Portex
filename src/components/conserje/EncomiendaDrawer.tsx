@@ -143,7 +143,7 @@ export default function EncomiendaDrawer({ open, onClose, parcels, onDelivered }
                       <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 13, fontWeight: 700, color: "var(--px-ink)", lineHeight: 1 }}>
                         {p.unit ?? "—"}
                       </div>
-                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 9, color: "var(--px-mid)", letterSpacing: "0.06em", marginTop: 2 }}>DEPTO</div>
+                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", letterSpacing: "0.06em", marginTop: 2 }}>DEPTO</div>
                     </div>
 
                     <div style={{ width: 1, height: 36, background: "var(--px-line)", flexShrink: 0 }} />
@@ -184,7 +184,7 @@ export default function EncomiendaDrawer({ open, onClose, parcels, onDelivered }
                   {/* Panel expandible: ¿Quién retira? */}
                   {isExpanded && (
                     <div style={{ padding: "0 16px 16px", borderTop: "1px solid var(--px-line2)" }}>
-                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", margin: "12px 0 8px" }}>
+                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", margin: "12px 0 8px" }}>
                         ¿QUIÉN RETIRA?
                       </div>
                       <div style={{ display: "flex", gap: 8 }}>
@@ -237,13 +237,13 @@ export default function EncomiendaDrawer({ open, onClose, parcels, onDelivered }
                       </div>
 
                       {error && (
-                        <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: 8, background: "oklch(0.96 0.05 28)", border: "1px solid oklch(0.88 0.12 28)", color: "var(--px-alert)", fontSize: 13.5 }}>
+                        <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: 8, background: "oklch(0.96 0.05 28)", border: "1px solid oklch(0.88 0.12 28)", color: "var(--px-alert)", fontSize: 14 }}>
                           {error}
                         </div>
                       )}
 
                       {!error && code.length !== 6 && (
-                        <div style={{ marginTop: 10, fontSize: 12.5, color: "var(--px-mid)", lineHeight: 1.5 }}>
+                        <div style={{ marginTop: 10, fontSize: 13, color: "var(--px-mid)", lineHeight: 1.5 }}>
                           Sin código queda como <strong>entrega sin verificar</strong>. Sirve igual:
                           queda escrito a nombre de quién se la llevó y que la entregaste tú.
                         </div>

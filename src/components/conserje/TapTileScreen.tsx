@@ -22,7 +22,7 @@ import { pulsoDePorteria } from "@/app/autoregistro-actions";
 import { escucharPush } from "@/lib/push-navegador";
 import type { SolicitudPendiente } from "@/lib/autoregistro-tipos";
 import { NOTICE_LABEL, type NoticeKind } from "@/lib/avisos-tipos";
-import { endShift } from "@/app/actions";
+import { endShift } from "@/app/personal-actions";
 import { registerApprovedRequest } from "@/app/citofono-actions";
 import type { MarcaResult } from "@/app/asistencia-actions";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
@@ -251,7 +251,7 @@ export default function TapTileScreen({ initialActivity, initialTodayActivity, i
             title="Mis datos de contacto"
             style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-ink2)", padding: "6px 10px", borderRadius: 999, background: "white", border: "1px solid var(--px-line)", cursor: "pointer" }}
           >
-            <span style={{ width: 6, height: 6, borderRadius: 3, background: "var(--px-ok)", flexShrink: 0 }} />
+            <span style={{ width: 6, height: 6, borderRadius: 4, background: "var(--px-ok)", flexShrink: 0 }} />
             {staffName ? staffName.split(" ")[0].toUpperCase() : "TURNO ACTIVO"}
           </button>
           <AvisosPorteria vapidPublicKey={vapidPublicKey} />
@@ -277,7 +277,7 @@ export default function TapTileScreen({ initialActivity, initialTodayActivity, i
                 border: `1px solid ${a.vigente ? "oklch(0.75 0.14 75)" : "var(--px-line)"}`,
               }}
             >
-              <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: a.vigente ? "oklch(0.48 0.14 75)" : "var(--px-mid)" }}>
+              <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: a.vigente ? "oklch(0.48 0.14 75)" : "var(--px-mid)" }}>
                 {a.vigente ? "AHORA" : "HOY"}
               </span>
               <span style={{ fontSize: 14, fontWeight: 500 }}>
@@ -307,7 +307,7 @@ export default function TapTileScreen({ initialActivity, initialTodayActivity, i
             }}
           >
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, letterSpacing: "0.08em", color: "oklch(0.42 0.13 250)" }}>
+              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "oklch(0.42 0.13 250)" }}>
                 PIDEN ACCESO A LA APP · FALTA CONFIRMAR QUE VIVEN ACÁ
               </div>
               <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 3 }}>
@@ -341,7 +341,7 @@ export default function TapTileScreen({ initialActivity, initialTodayActivity, i
               }}
             >
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, letterSpacing: "0.08em", color: "oklch(0.42 0.12 150)" }}>
+                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "oklch(0.42 0.12 150)" }}>
                   AUTORIZADA · FALTA REGISTRAR EL INGRESO
                 </div>
                 <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 3 }}>
@@ -442,7 +442,7 @@ export default function TapTileScreen({ initialActivity, initialTodayActivity, i
         {/* Recent activity */}
         <div style={{ background: "white", border: "1px solid var(--px-line)", borderRadius: 16, padding: "12px 18px", display: "flex", alignItems: "center", gap: 18, overflow: "hidden" }}>
           <div style={{ flexShrink: 0 }}>
-            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)" }}>ÚLTIMOS REGISTROS</div>
+            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>ÚLTIMOS REGISTROS</div>
             <div style={{ fontSize: 13, color: "var(--px-ink2)", marginTop: 2 }}>en vivo</div>
           </div>
           <div style={{ width: 1, height: 32, background: "var(--px-line)", flexShrink: 0 }} />
@@ -468,7 +468,7 @@ export default function TapTileScreen({ initialActivity, initialTodayActivity, i
         {/* Pending packages */}
         <div style={{ background: "white", border: `1px solid ${pendingParcels.length > 0 ? "var(--px-alert)" : "var(--px-line)"}`, borderRadius: 16, padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: pendingParcels.length > 0 ? "var(--px-alert)" : "var(--px-mid)" }}>ENCOMIENDAS PENDIENTES</div>
+            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: pendingParcels.length > 0 ? "var(--px-alert)" : "var(--px-mid)" }}>ENCOMIENDAS PENDIENTES</div>
             <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 2 }}>
               {pendingParcels.length}{" "}
               <span style={{ fontSize: 13, fontWeight: 400, color: "var(--px-mid)" }}>sin retirar</span>
@@ -485,7 +485,7 @@ export default function TapTileScreen({ initialActivity, initialTodayActivity, i
         {/* Personal en el edificio */}
         <div style={{ background: "white", border: "1px solid var(--px-line)", borderRadius: 16, padding: "12px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)" }}>PERSONAL</div>
+            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>PERSONAL</div>
             <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 2 }}>
               {presentStaff.length}{" "}
               <span style={{ fontSize: 13, fontWeight: 400, color: "var(--px-mid)" }}>en turno</span>

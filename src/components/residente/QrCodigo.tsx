@@ -32,7 +32,7 @@ interface Props {
 
 const MONO: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10,
+  fontSize: 11,
   letterSpacing: "0.08em",
   color: "var(--px-mid)",
 };
@@ -166,7 +166,7 @@ export default function QrCodigo({
             border: "none",
             borderRadius: 10,
             font: "inherit",
-            fontSize: 14.5,
+            fontSize: 15,
             fontWeight: 600,
             cursor: "pointer",
           }}

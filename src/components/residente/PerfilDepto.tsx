@@ -12,6 +12,7 @@ import {
 } from "@/app/perfil-actions";
 import { formatRut, formatRutInput } from "@/lib/rut";
 import type { PetSpecies, Tenancy } from "@/lib/database.types";
+import { CAMPO_TACTIL } from "@/components/ui/estilos";
 
 /**
  * La ficha del departamento.
@@ -47,22 +48,12 @@ const CARD: CSSProperties = {
 
 const MONO: CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10.5,
+  fontSize: 11,
   letterSpacing: "0.08em",
   color: "var(--px-mid)",
 };
 
-const INPUT: CSSProperties = {
-  width: "100%",
-  padding: "13px 15px",
-  fontSize: 16,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 12,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-};
+const INPUT: CSSProperties = CAMPO_TACTIL;
 
 const TENENCIAS: { valor: Tenancy; label: string }[] = [
   { valor: "propietario", label: "Soy el dueño" },
@@ -225,7 +216,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
               borderRadius: 10,
               padding: "9px 14px",
               font: "inherit",
-              fontSize: 13.5,
+              fontSize: 14,
               fontWeight: 600,
               cursor: "pointer",
             }}
@@ -282,7 +273,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
                         border: activo ? "1px solid var(--px-ink)" : "1px solid var(--px-line)",
                         borderRadius: 10,
                         font: "inherit",
-                        fontSize: 13.5,
+                        fontSize: 14,
                         fontWeight: 500,
                         cursor: "pointer",
                       }}
@@ -307,7 +298,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
         )}
 
         {error && (
-          <div style={{ marginTop: 12, fontSize: 13.5, color: "var(--px-alert)" }}>{error}</div>
+          <div style={{ marginTop: 12, fontSize: 14, color: "var(--px-alert)" }}>{error}</div>
         )}
       </section>
 
@@ -387,7 +378,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
                   border: activo ? "1px solid var(--px-ink)" : "1px solid var(--px-line)",
                   borderRadius: 10,
                   font: "inherit",
-                  fontSize: 13.5,
+                  fontSize: 14,
                   fontWeight: 500,
                   cursor: "pointer",
                 }}
@@ -417,7 +408,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
 
       {/* ── Confirmación ───────────────────────────────────────── */}
       <section style={{ ...CARD, background: "var(--px-paper)" }}>
-        <div style={{ fontSize: 14.5, fontWeight: 500, marginBottom: 4 }}>
+        <div style={{ fontSize: 15, fontWeight: 500, marginBottom: 4 }}>
           {confirmado
             ? "Listo, gracias"
             : revisado
@@ -440,7 +431,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
               border: "1px solid var(--px-line)",
               borderRadius: 12,
               font: "inherit",
-              fontSize: 14.5,
+              fontSize: 15,
               fontWeight: 600,
               cursor: "pointer",
             }}
@@ -459,7 +450,7 @@ function Dato({ etiqueta, valor, mono }: { etiqueta: string; valor: string; mono
       <div style={MONO}>{etiqueta}</div>
       <div
         style={{
-          fontSize: 15.5,
+          fontSize: 16,
           marginTop: 2,
           fontFamily: mono ? "var(--font-jetbrains-mono)" : undefined,
         }}

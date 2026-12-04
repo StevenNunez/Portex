@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Drawer, { FIELD, LABEL, BTN_PRIMARY } from "./Drawer";
-import { updateStaffMember, deactivateStaffMember } from "@/app/actions";
+import { updateStaffMember, deactivateStaffMember } from "@/app/personal-actions";
 import type { StaffRow } from "@/lib/db";
 import { formatRutInput } from "@/lib/rut";
 import { STAFF_ROLES } from "@/lib/staff";
@@ -114,7 +114,7 @@ export default function StaffCard({ staff }: { staff: StaffRow }) {
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 500 }}>{staff.name}</div>
-          <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)" }}>
+          <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
             {staff.role}
             {staff.contact ? ` · ${staff.contact}` : ""}
           </div>
@@ -215,7 +215,7 @@ export default function StaffCard({ staff }: { staff: StaffRow }) {
               {loadingDelete ? "Desactivando…" : confirmandoBaja ? "Confirmar: desactivar" : "Desactivar"}
             </button>
           </div>
-          <p aria-live="polite" style={{ margin: "10px 0 0", fontSize: 12.5, lineHeight: 1.5, color: "var(--px-mid)" }}>
+          <p aria-live="polite" style={{ margin: "10px 0 0", fontSize: 13, lineHeight: 1.5, color: "var(--px-mid)" }}>
             {confirmandoBaja
               ? `${staff.name} deja de aparecer en el personal y no puede marcar asistencia. Su historial de turnos y entradas se mantiene.`
               : "Desactivar no borra su historial: los turnos y entradas siguen en los reportes."}
@@ -230,7 +230,7 @@ function Etiqueta({ texto, color, fondo }: { texto: string; color: string; fondo
   return (
     <span
       style={{
-        fontFamily: "var(--font-jetbrains-mono)", fontSize: 8.5,
+        fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
         letterSpacing: "0.06em", padding: "2px 6px", borderRadius: 4,
         color, background: fondo, whiteSpace: "nowrap",
       }}

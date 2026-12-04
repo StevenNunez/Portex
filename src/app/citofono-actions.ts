@@ -1,8 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { createServerClient } from "@supabase/ssr";
 import { createServerClient as createServiceClient } from "@/lib/supabase-server";
 import { sendPushToProfiles } from "@/lib/push";
 import { rememberVisitor } from "@/lib/visitantes";
@@ -22,62 +20,20 @@ import {
 import { normalizeRut } from "@/lib/rut";
 import { startOfDayUtc, todayInChile } from "@/lib/fecha";
 import { addVehicle, cancelLoan, lendSpot, removeVehicle } from "@/lib/parking";
-import type { Database } from "@/lib/database.types";
 import { esLimiteDeEnvio, fallo } from "@/lib/errores-servidor";
+import { getSesion } from "@/lib/sesion";
+import { esAdmin, puedePorteria } from "@/lib/permisos";
 
 // ── Sesión ────────────────────────────────────────────────────────
 
-async function getSessionUser() {
-  const cookieStore = await cookies();
-  const supabase = createServerClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          } catch {}
-        },
-      },
-    }
-  );
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  return user;
-}
-
 async function getCtx() {
-  const user = await getSessionUser();
-  if (!user) return null;
-
-  const db = createServiceClient();
-  const { data: profile } = await db
-    .from("profiles")
-    .select("organization_id, full_name, role")
-    .eq("id", user.id)
-    .single();
-
-  if (!profile?.organization_id) return null;
-
-  const { data: building } = await db
-    .from("buildings")
-    .select("id")
-    .eq("organization_id", profile.organization_id)
-    .limit(1)
-    .maybeSingle();
-
+  const s = await getSesion();
+  if (!s?.organizationId) return null;
   return {
-    userId: user.id,
-    name: profile.full_name ?? user.email ?? "Usuario",
-    role: profile.role ?? "residente",
-    buildingId: building?.id ?? null,
+    userId: s.user.id,
+    name: s.fullName ?? s.user.email ?? "Usuario",
+    role: s.role ?? "residente",
+    buildingId: s.buildingId,
   };
 }
 
@@ -90,7 +46,7 @@ async function getCtx() {
  */
 async function getPorteriaCtx() {
   const ctx = await getCtx();
-  if (!ctx || (ctx.role !== "conserje" && ctx.role !== "admin")) return null;
+  if (!ctx || !puedePorteria(ctx.role)) return null;
   return ctx;
 }
 
@@ -545,7 +501,7 @@ export async function inviteResidentToPortal(input: {
   email: string;
 }): Promise<{ ok: boolean; yaTenia?: boolean; error?: string }> {
   const ctx = await getCtx();
-  if (!ctx || ctx.role !== "admin") {
+  if (!ctx || !esAdmin(ctx.role)) {
     return { ok: false, error: "Solo el administrador puede invitar residentes" };
   }
   if (!ctx.buildingId) return { ok: false, error: "Edificio no encontrado" };
@@ -577,7 +533,7 @@ export async function inviteResidentsBulk(input: {
   error?: string;
 }> {
   const ctx = await getCtx();
-  if (!ctx || ctx.role !== "admin") {
+  if (!ctx || !esAdmin(ctx.role)) {
     return { ok: false, enviadas: 0, yaTenian: 0, fallidas: [], error: "Solo el administrador puede invitar residentes" };
   }
   if (!ctx.buildingId) {
@@ -761,7 +717,7 @@ export interface PassLookup {
 export async function lookupPass(entrada: string): Promise<PassLookup> {
   const ctx = await getCtx();
   if (!ctx?.buildingId) return { ok: false, error: "Sesión expirada" };
-  if (ctx.role !== "conserje" && ctx.role !== "admin") {
+  if (!puedePorteria(ctx.role)) {
     return { ok: false, error: "Solo la portería puede validar pases" };
   }
 
@@ -849,7 +805,7 @@ export async function registerPassEntry(
 ): Promise<{ ok: boolean; error?: string; visitorName?: string; unitCode?: string | null }> {
   const ctx = await getCtx();
   if (!ctx?.buildingId) return { ok: false, error: "Sesión expirada" };
-  if (ctx.role !== "conserje" && ctx.role !== "admin") {
+  if (!puedePorteria(ctx.role)) {
     return { ok: false, error: "Solo la portería puede registrar ingresos" };
   }
 

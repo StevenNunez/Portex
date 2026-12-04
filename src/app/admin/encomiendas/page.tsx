@@ -81,7 +81,7 @@ export default async function EncomiendaPage() {
                     background: espera ? "oklch(0.98 0.02 28)" : "white",
                   } as CSSProperties}
                 >
-                  <span data-l="RECIBIDA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5 }}>
+                  <span data-l="RECIBIDA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12 }}>
                     {fmt(p.received_at)}
                   </span>
                   <span data-l="UNIDAD" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, fontWeight: 600 }}>
@@ -99,14 +99,14 @@ export default async function EncomiendaPage() {
                     {p.picked_up_by ?? (espera ? `esperando hace ${dias} días` : "—")}
                   </span>
                   <span data-l="CÓMO" style={{
-                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5,
+                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                     color: p.pickup_method === "manual" ? "var(--px-alert)" : "var(--px-mid)",
                   }}>
                     {p.pickup_method ? RETIRO_LABEL[p.pickup_method].toUpperCase() : "—"}
                   </span>
                   <span data-l="ESTADO">
                     <span style={{
-                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.06em",
+                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.06em",
                       padding: "3px 7px", borderRadius: 4,
                       color: p.status === "pendiente" ? "oklch(0.48 0.14 75)" : "var(--px-mid)",
                       background: p.status === "pendiente" ? "oklch(0.95 0.06 75)" : "var(--px-line2)",

@@ -42,7 +42,7 @@ const DRAWER: React.CSSProperties = {
 
 const MONO: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)",
+  fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)",
 };
 
 type EstadoCamara = "iniciando" | "activa" | "sin_permiso" | "sin_camara" | "sin_respuesta";
@@ -311,7 +311,7 @@ export default function QrScanDrawer({ open, onClose, onRegistered }: Props) {
               {listo ? "" : pase ? "Pase encontrado" : encomienda ? "Encomienda encontrada" : "Escanear"}
             </h2>
             {!scan && !listo && (
-              <div style={{ fontSize: 13.5, color: "var(--px-mid)", marginTop: 3 }}>
+              <div style={{ fontSize: 14, color: "var(--px-mid)", marginTop: 3 }}>
                 Pase de visita o encomienda · apunta al QR o digita el código
               </div>
             )}
@@ -329,7 +329,7 @@ export default function QrScanDrawer({ open, onClose, onRegistered }: Props) {
               </div>
               <div>
                 <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>{listo.titulo}</div>
-                <div style={{ fontSize: 14.5, color: "var(--px-mid)", marginTop: 4 }}>{listo.detalle}</div>
+                <div style={{ fontSize: 15, color: "var(--px-mid)", marginTop: 4 }}>{listo.detalle}</div>
               </div>
             </div>
 
@@ -497,7 +497,7 @@ export default function QrScanDrawer({ open, onClose, onRegistered }: Props) {
 
                 {error && <Aviso texto={error} />}
 
-                <div style={{ fontSize: 12.5, color: "var(--px-mid)", marginTop: 14, lineHeight: 1.55 }}>
+                <div style={{ fontSize: 13, color: "var(--px-mid)", marginTop: 14, lineHeight: 1.55 }}>
                   Sirve para el pase de una visita y para el código de una encomienda.
                   Si no traen ninguno, entrega el paquete desde <strong>Encomiendas</strong> y
                   registra la visita por <strong>Visita</strong>.

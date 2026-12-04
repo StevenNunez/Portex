@@ -29,8 +29,8 @@ const BTN: CSSProperties = {
   background: "var(--px-ink)",
   color: "var(--px-bone)",
   border: "none",
-  borderRadius: 9,
-  fontSize: 14.5,
+  borderRadius: 10,
+  fontSize: 15,
   fontWeight: 600,
   fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
   letterSpacing: "-0.02em",
@@ -110,7 +110,7 @@ function Contenido() {
       <div style={ENVOLTORIO}>
         <MarcaPortex href="/" />
         <div style={TARJETA}>
-          <h1 style={{ margin: "0 0 10px", fontSize: 21, fontWeight: 700, letterSpacing: "-0.03em" }}>
+          <h1 style={{ margin: "0 0 10px", fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em" }}>
             Este enlace ya no sirve
           </h1>
           <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>
@@ -121,7 +121,7 @@ function Contenido() {
             </strong>
             .
           </p>
-          <p style={{ margin: 0, fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.6 }}>
+          <p style={{ margin: 0, fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>
             Si ya habías creado tu contraseña,{" "}
             <Link href="/login" style={{ color: "var(--px-ink)", fontWeight: 500 }}>
               inicia sesión
@@ -155,7 +155,7 @@ function Contenido() {
           </div>
         </div>
 
-        <h1 style={{ margin: "0 0 10px", fontSize: 21, fontWeight: 700, letterSpacing: "-0.03em", textAlign: "center" }}>
+        <h1 style={{ margin: "0 0 10px", fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", textAlign: "center" }}>
           {esRecuperacion ? "Recupera tu contraseña" : "Te invitaron a Portex"}
         </h1>
 
@@ -170,13 +170,13 @@ function Contenido() {
             style={{
               margin: "18px 0 24px",
               padding: "11px 14px",
-              borderRadius: 9,
+              borderRadius: 10,
               background: "var(--px-paper)",
               border: "1px solid var(--px-line2)",
               textAlign: "center",
             }}
           >
-            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
+            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
               TU CUENTA
             </div>
             <div style={{ fontSize: 14, fontWeight: 500, marginTop: 3, wordBreak: "break-all" }}>

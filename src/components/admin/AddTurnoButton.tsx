@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Drawer, { FIELD, LABEL, BTN_PRIMARY } from "./Drawer";
-import { addShift } from "@/app/actions";
+import { addShift } from "@/app/personal-actions";
 import { todayInChile } from "@/lib/fecha";
 import type { StaffRow } from "@/lib/db";
 

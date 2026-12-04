@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Drawer, { FIELD, LABEL, BTN_PRIMARY } from "./Drawer";
-import { addStaffMember } from "@/app/actions";
+import { addStaffMember } from "@/app/personal-actions";
 import { formatRutInput } from "@/lib/rut";
 import { STAFF_ROLES } from "@/lib/staff";
 

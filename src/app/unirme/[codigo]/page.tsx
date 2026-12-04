@@ -55,7 +55,7 @@ export default async function UnirmePage({
       <div style={ENVOLTORIO}>
         <MarcaPortex href="/" />
         <div style={TARJETA}>
-          <h1 style={{ margin: "0 0 10px", fontSize: 21, fontWeight: 700, letterSpacing: "-0.03em" }}>
+          <h1 style={{ margin: "0 0 10px", fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em" }}>
             Ese código no existe
           </h1>
           <p style={{ margin: 0, fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>
@@ -73,7 +73,7 @@ export default async function UnirmePage({
       <div style={TARJETA}>
         <div
           style={{
-            fontFamily: "var(--font-jetbrains-mono)", fontSize: 10,
+            fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
             letterSpacing: "0.08em", color: "var(--px-mid)",
           }}
         >
@@ -93,7 +93,7 @@ export default async function UnirmePage({
 
       <p
         style={{
-          marginTop: 20, fontSize: 12.5, color: "var(--px-mid)",
+          marginTop: 20, fontSize: 13, color: "var(--px-mid)",
           textAlign: "center", maxWidth: 420, lineHeight: 1.6,
         }}
       >

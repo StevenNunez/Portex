@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { registerEntry } from "@/app/actions";
+import { registerEntry } from "@/app/porteria-actions";
 import { useFocusOnOpen, useResetOnOpen, atributosDeCajon } from "@/lib/drawer";
 import type { ActivityItem } from "@/lib/mock-data";
 import BotonCerrar from "@/components/BotonCerrar";
@@ -119,7 +119,7 @@ export default function VehiculoDrawer({ open, onClose, onRegistered }: Props) {
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 16 }}>
             {/* Plate */}
             <div>
-              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>PLACA</div>
+              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>PLACA</div>
               <input aria-label="Patente"
                 ref={inputRef}
                 type="text"
@@ -133,7 +133,7 @@ export default function VehiculoDrawer({ open, onClose, onRegistered }: Props) {
 
             {/* Direction */}
             <div>
-              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>DIRECCIÓN</div>
+              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>DIRECCIÓN</div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 {(["in", "out"] as Dir[]).map((d) => (
                   <button
@@ -155,7 +155,7 @@ export default function VehiculoDrawer({ open, onClose, onRegistered }: Props) {
 
             {/* Optional unit */}
             <div>
-              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>UNIDAD · OPCIONAL</div>
+              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8 }}>UNIDAD · OPCIONAL</div>
               <input aria-label="Unidad (opcional)"
                 type="text"
                 value={unit}
@@ -168,7 +168,7 @@ export default function VehiculoDrawer({ open, onClose, onRegistered }: Props) {
             <div style={{ flex: 1 }} />
 
             {saveError && (
-              <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 13.5, color: "var(--px-alert)" }}>
+              <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 14, color: "var(--px-alert)" }}>
                   {saveError}
                 </div>
             )}

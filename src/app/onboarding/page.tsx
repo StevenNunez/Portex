@@ -4,11 +4,7 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import MarcaPortex from "@/components/MarcaPortex";
-import {
-  createOnboardingOrg,
-  createOnboardingBuilding,
-  inviteConserje,
-} from "@/app/actions";
+import { createOnboardingOrg, createOnboardingBuilding, inviteConserje } from "@/app/onboarding-actions";
 
 type Step = "org" | "building" | "staff" | "done";
 
@@ -78,7 +74,7 @@ export default function OnboardingPage() {
 
   // Step 1
   const [orgName, setOrgName] = useState("");
-  const [city, setCity] = useState("Santiago");
+  const [city, setCity] = useState("");
 
   // Step 2
   const [buildingName, setBuildingName] = useState("");
@@ -264,7 +260,7 @@ export default function OnboardingPage() {
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="Santiago"
+                placeholder="Ej: La Serena"
                 style={INPUT_STYLE}
               /></label>
             </div>
@@ -471,8 +467,8 @@ export default function OnboardingPage() {
           </h1>
           <span
             style={{
-              fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.08em",
-              padding: "3px 7px", borderRadius: 5, color: "var(--px-mid)",
+              fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em",
+              padding: "3px 7px", borderRadius: 6, color: "var(--px-mid)",
               background: "var(--px-paper)", border: "1px solid var(--px-line2)",
             }}
           >

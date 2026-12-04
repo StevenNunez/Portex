@@ -10,10 +10,11 @@ import {
 } from "@/app/citofono-actions";
 import { todayInChile } from "@/lib/fecha";
 import type { MySpot, ResidentVehicle } from "@/lib/parking-types";
+import { CAMPO_TACTIL } from "@/components/ui/estilos";
 
 const MONO: CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10.5,
+  fontSize: 11,
   letterSpacing: "0.08em",
   color: "var(--px-mid)",
 };
@@ -25,17 +26,7 @@ const CARD: CSSProperties = {
   padding: "18px 20px",
 };
 
-const INPUT: CSSProperties = {
-  width: "100%",
-  padding: "13px 15px",
-  fontSize: 16,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 12,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-};
+const INPUT: CSSProperties = CAMPO_TACTIL;
 
 function fechaLarga(iso: string) {
   return new Date(iso).toLocaleDateString("es-CL", { timeZone: "America/Santiago",
@@ -208,7 +199,7 @@ function SpotCard({ spot }: { spot: MySpot }) {
           style={{
             marginTop: 10, width: "100%", padding: "12px", borderRadius: 12,
             background: "white", border: "1px solid var(--px-line)",
-            font: "inherit", fontSize: 14.5, color: "var(--px-ink2)", cursor: "pointer",
+            font: "inherit", fontSize: 15, color: "var(--px-ink2)", cursor: "pointer",
           }}
         >
           Prestarlo mientras no lo uso
@@ -264,7 +255,7 @@ export default function MiEstacionamiento({
         <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.02em" }}>
           Tu estacionamiento
         </div>
-        <div style={{ fontSize: 13.5, color: "var(--px-mid)", marginTop: 2 }}>
+        <div style={{ fontSize: 14, color: "var(--px-mid)", marginTop: 2 }}>
           {spots.length === 0
             ? "Tu departamento no tiene estacionamiento asignado"
             : "Préstalo cuando no lo uses y la portería podrá dárselo a una visita"}
@@ -277,7 +268,7 @@ export default function MiEstacionamiento({
 
       <section style={CARD}>
         <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.02em" }}>Tus autos</div>
-        <div style={{ fontSize: 13.5, color: "var(--px-mid)", marginTop: 2, marginBottom: 14 }}>
+        <div style={{ fontSize: 14, color: "var(--px-mid)", marginTop: 2, marginBottom: 14 }}>
           Para que la conserjería sepa que el auto es tuyo y no lo trate como visita
         </div>
 
@@ -297,7 +288,7 @@ export default function MiEstacionamiento({
                     {v.plate}
                   </div>
                   {v.model && (
-                    <div style={{ fontSize: 12.5, color: "var(--px-mid)", marginTop: 1 }}>{v.model}</div>
+                    <div style={{ fontSize: 13, color: "var(--px-mid)", marginTop: 1 }}>{v.model}</div>
                   )}
                 </div>
                 <button

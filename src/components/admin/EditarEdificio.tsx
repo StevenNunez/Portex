@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { guardarEdificio, guardarMiCuenta } from "@/app/config-actions";
+import { CAMPO as CAMPO_BASE } from "@/components/ui/estilos";
 
 /**
  * Los datos que el administrador tenía que pedir por correo para cambiar.
@@ -13,17 +14,7 @@ import { guardarEdificio, guardarMiCuenta } from "@/app/config-actions";
  * arreglarlo desde la app.
  */
 
-const CAMPO: React.CSSProperties = {
-  width: "100%",
-  padding: "9px 12px",
-  fontSize: 13,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 8,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-};
+const CAMPO: React.CSSProperties = CAMPO_BASE;
 
 function Fila({ children }: { children: React.ReactNode }) {
   return (
@@ -130,7 +121,7 @@ export function EditarEdificio({
       )}
 
       {error && (
-        <div style={{ marginBottom: 12, fontSize: 12.5, color: "var(--px-alert)" }}>{error}</div>
+        <div style={{ marginBottom: 12, fontSize: 13, color: "var(--px-alert)" }}>{error}</div>
       )}
 
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -177,7 +168,7 @@ export function EditarEdificio({
           </button>
         )}
         {listo && (
-          <span style={{ fontSize: 12.5, color: "var(--px-ok)" }}>Guardado</span>
+          <span style={{ fontSize: 13, color: "var(--px-ok)" }}>Guardado</span>
         )}
       </div>
     </>
@@ -232,7 +223,7 @@ export function EditarMiCuenta({ nombre, rol }: { nombre: string; rol: string })
       </div>
 
       {error && (
-        <div style={{ marginBottom: 12, fontSize: 12.5, color: "var(--px-alert)" }}>{error}</div>
+        <div style={{ marginBottom: 12, fontSize: 13, color: "var(--px-alert)" }}>{error}</div>
       )}
 
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -270,7 +261,7 @@ export function EditarMiCuenta({ nombre, rol }: { nombre: string; rol: string })
             Cancelar
           </button>
         )}
-        {listo && <span style={{ fontSize: 12.5, color: "var(--px-ok)" }}>Guardado</span>}
+        {listo && <span style={{ fontSize: 13, color: "var(--px-ok)" }}>Guardado</span>}
       </div>
     </>
   );

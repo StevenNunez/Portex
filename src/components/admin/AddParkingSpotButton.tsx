@@ -124,7 +124,7 @@ export default function AddParkingSpotButton() {
                 placeholder="Ej: 1204, A-501"
                 style={{ ...FIELD, fontFamily: "var(--font-jetbrains-mono), monospace", fontWeight: 600, letterSpacing: "0.04em" }}
               /></label>
-              <div style={{ fontSize: 11.5, color: "var(--px-mid)", marginTop: 6, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 12, color: "var(--px-mid)", marginTop: 6, lineHeight: 1.5 }}>
                 Tiene que coincidir con el código de unidad del padrón: es así como
                 la portería sabe cuál ofrecerle a la visita del 1204.
               </div>
@@ -149,7 +149,7 @@ export default function AddParkingSpotButton() {
 
           {agregados.length > 0 && (
             <div style={{ marginBottom: 16, padding: "10px 12px", borderRadius: 8, background: "oklch(0.95 0.05 150)", border: "1px solid var(--px-ok)" }}>
-              <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 4 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4 }}>
                 {agregados.length} agregado{agregados.length === 1 ? "" : "s"}
               </div>
               <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-ink2)", letterSpacing: "0.04em" }}>

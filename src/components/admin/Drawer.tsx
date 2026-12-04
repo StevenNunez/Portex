@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode, type CSSProperties } from "react";
 import { atributosDeCajon } from "@/lib/drawer";
+import { BOTON_PRIMARIO, CAMPO, ETIQUETA } from "@/components/ui/estilos";
 
 interface DrawerProps {
   open: boolean;
@@ -12,40 +13,11 @@ interface DrawerProps {
   width?: number;
 }
 
-export const FIELD: CSSProperties = {
-  width: "100%",
-  padding: "9px 12px",
-  fontSize: 13,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 8,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-  letterSpacing: "-0.005em",
-};
+export const FIELD: CSSProperties = CAMPO;
 
-export const LABEL: CSSProperties = {
-  display: "block",
-  fontSize: 12,
-  fontWeight: 500,
-  marginBottom: 5,
-  color: "var(--px-ink2)",
-};
+export const LABEL: CSSProperties = ETIQUETA;
 
-export const BTN_PRIMARY: CSSProperties = {
-  width: "100%",
-  padding: "10px",
-  background: "var(--px-ink)",
-  color: "var(--px-bone)",
-  border: "none",
-  borderRadius: 8,
-  fontSize: 13,
-  fontWeight: 600,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  letterSpacing: "-0.02em",
-  cursor: "pointer",
-};
+export const BTN_PRIMARY: CSSProperties = BOTON_PRIMARIO;
 
 export default function Drawer({ open, onClose, title, subtitle, children, width = 440 }: DrawerProps) {
   // El cajón del panel se cierra con Escape, igual que al tocar afuera. (Los
@@ -102,7 +74,7 @@ export default function Drawer({ open, onClose, title, subtitle, children, width
           <div>
             <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.025em" }}>{title}</div>
             {subtitle && (
-              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: "var(--px-mid)", marginTop: 2 }}>
+              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginTop: 2 }}>
                 {subtitle}
               </div>
             )}

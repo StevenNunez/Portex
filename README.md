@@ -93,6 +93,21 @@ npx next dev --port 3010
 El esquema y las migraciones están en `supabase/`, numeradas en el orden en que
 se aplican. Cada una explica arriba **por qué existe**, no solo qué crea.
 
+## Pruebas
+
+```bash
+npm test             # Vitest
+npm run typecheck
+npm run lint
+```
+
+Las pruebas cubren lo que no se ve hasta que se rompe: el "hoy" en hora de Chile
+(turnos de noche y cambio de horario), el dígito verificador del RUT, que un
+lector real lea los QR que genera la app, el formato de unidades del padrón, la
+lectura de CSV de Excel y, sobre todo, que **ninguna acción de portería o de
+administración toque la base si la llama un residente o alguien sin sesión**.
+GitHub Actions las corre en cada push y pull request.
+
 ---
 
 <div align="center">

@@ -59,17 +59,17 @@ export default async function VehiculosPage() {
             key={r.id}
             className="px-tabla-fila" style={{ "--cols": "160px 110px 1.2fr 1fr 120px", "--pad": "11px 32px", borderBottom: "1px solid var(--px-line2)", background: i % 2 ? "var(--px-paper)" : "white" } as CSSProperties}
           >
-            <span data-l="FECHA Y HORA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5, color: "var(--px-ink2)" }}>
+            <span data-l="FECHA Y HORA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-ink2)" }}>
               {fmt(r.recorded_at)}
             </span>
             <span data-l="PATENTE" style={{ fontFamily: "var(--font-jetbrains-mono)", fontWeight: 600, fontSize: 12, letterSpacing: "0.05em" }}>
               {r.plate ?? "—"}
             </span>
             <span data-l="CONDUCTOR / PROPIETARIO" style={{ fontWeight: 500 }}>{r.who}</span>
-            <span data-l="UNIDAD / CONTEXTO" style={{ color: "var(--px-mid)", fontSize: 12.5 }}>
+            <span data-l="UNIDAD / CONTEXTO" style={{ color: "var(--px-mid)", fontSize: 13 }}>
               {[r.unit, r.context].filter(Boolean).join(" · ") || "—"}
             </span>
-            <span data-l="REGISTRADO POR" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5, color: "var(--px-mid)" }}>
+            <span data-l="REGISTRADO POR" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-mid)" }}>
               {r.recorded_by ?? "—"}
             </span>
           </div>

@@ -40,7 +40,7 @@ export default async function ResidentePage() {
           <div style={{ fontWeight: 700, fontSize: 22, letterSpacing: "-0.03em", marginBottom: 10 }}>
             Tu cuenta todavía no está ligada a un departamento
           </div>
-          <p style={{ fontSize: 14.5, color: "var(--px-mid)", lineHeight: 1.55, margin: 0 }}>
+          <p style={{ fontSize: 15, color: "var(--px-mid)", lineHeight: 1.55, margin: 0 }}>
             Pídele al administrador del condominio que te vincule a tu unidad. Después de eso vas a
             poder autorizar visitas desde acá.
           </p>

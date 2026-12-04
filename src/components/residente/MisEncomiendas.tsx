@@ -35,7 +35,7 @@ const CARD: React.CSSProperties = {
 
 const MONO: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10,
+  fontSize: 11,
   letterSpacing: "0.08em",
   color: "var(--px-mid)",
 };
@@ -143,7 +143,7 @@ export default function MisEncomiendas({
           <div style={{ ...MONO, marginBottom: 8 }}>YA RETIRADAS</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             {retiradas.map((e) => (
-              <div key={e.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 13.5, color: "var(--px-ink2)" }}>
+              <div key={e.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14, color: "var(--px-ink2)" }}>
                 <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {e.courier ?? "Encomienda"}
                   {e.pickedUpBy ? ` · la retiró ${e.pickedUpBy}` : ""}

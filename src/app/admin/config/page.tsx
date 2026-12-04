@@ -69,7 +69,7 @@ export default async function ConfigPage() {
         {/* El personal se mudó: con treinta personas esta página era una
             lista interminable. Queda el atajo. */}
         <Section title="Personal">
-          <p style={{ margin: "0 0 14px", fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.6 }}>
+          <p style={{ margin: "0 0 14px", fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>
             Las fichas del equipo —contacto, correo y a quién llamar en una
             emergencia— viven en su propia pantalla.
           </p>

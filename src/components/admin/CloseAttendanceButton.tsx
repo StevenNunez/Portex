@@ -89,7 +89,7 @@ export default function CloseAttendanceButton({
               onChange={(e) => setTime(e.target.value)}
               style={{ ...FIELD, fontFamily: "var(--font-jetbrains-mono)" }}
             /></label>
-            <div style={{ fontSize: 11.5, color: "var(--px-mid)", marginTop: 6, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: "var(--px-mid)", marginTop: 6, lineHeight: 1.5 }}>
               Si la hora es anterior a la de entrada, se entiende como la madrugada
               siguiente: es el turno de noche.
             </div>

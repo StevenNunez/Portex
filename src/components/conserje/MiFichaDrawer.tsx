@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { useRouter } from "next/navigation";
-import { guardarMiFicha, verMiFicha } from "@/app/actions";
+import { guardarMiFicha, verMiFicha } from "@/app/personal-actions";
 import { atributosDeCajon } from "@/lib/drawer";
+import { CAMPO_TACTIL } from "@/components/ui/estilos";
 
 /**
  * Los datos del propio trabajador, mantenidos por él.
@@ -19,17 +20,7 @@ import { atributosDeCajon } from "@/lib/drawer";
  * Por eso salen a la vista pero en gris.
  */
 
-const CAMPO: CSSProperties = {
-  width: "100%",
-  padding: "12px 14px",
-  fontSize: 16,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 10,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-};
+const CAMPO: CSSProperties = CAMPO_TACTIL;
 
 const ETIQUETA: CSSProperties = {
   display: "block",
@@ -152,7 +143,7 @@ export default function MiFichaDrawer({
       >
         <div style={{ padding: "22px 0 16px", display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexShrink: 0 }}>
           <div>
-            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
+            <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
               MIS DATOS
             </div>
             <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.025em", marginTop: 3 }}>
@@ -193,7 +184,7 @@ export default function MiFichaDrawer({
             </div>
           ) : (
             <form onSubmit={guardar} style={{ maxWidth: 460 }}>
-              <p style={{ margin: "0 0 20px", fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.6 }}>
+              <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>
                 Manténlos al día: es lo que la administración usa para ubicarte, y para
                 saber a quién avisar si algo pasa durante tu turno.
               </p>
@@ -263,7 +254,7 @@ export default function MiFichaDrawer({
                 {guardando ? "Guardando…" : guardado ? "✓ Guardado" : "Guardar mis datos"}
               </button>
 
-              <p style={{ margin: "14px 0 0", fontSize: 12.5, color: "var(--px-mid)", lineHeight: 1.6 }}>
+              <p style={{ margin: "14px 0 0", fontSize: 13, color: "var(--px-mid)", lineHeight: 1.6 }}>
                 Tu nombre, tu RUT y tu rol los mantiene la administración: son los que
                 identifican tus turnos y tu asistencia.
               </p>

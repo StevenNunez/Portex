@@ -19,7 +19,7 @@ import { atributosDeCajon } from "@/lib/drawer";
 
 const MONO: CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10.5,
+  fontSize: 11,
   letterSpacing: "0.08em",
   color: "var(--px-mid)",
 };
@@ -168,8 +168,8 @@ export default function SolicitudesDrawer({
                       {s.unidadConocida ? (
                         <span
                           style={{
-                            fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.06em",
-                            padding: "3px 7px", borderRadius: 5,
+                            fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.06em",
+                            padding: "3px 7px", borderRadius: 6,
                             color: "oklch(0.42 0.12 150)", background: "oklch(0.95 0.05 150)",
                           }}
                         >
@@ -178,22 +178,22 @@ export default function SolicitudesDrawer({
                       ) : (
                         <span
                           style={{
-                            fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.06em",
-                            padding: "3px 7px", borderRadius: 5,
+                            fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.06em",
+                            padding: "3px 7px", borderRadius: 6,
                             color: "oklch(0.48 0.14 75)", background: "oklch(0.95 0.06 75)",
                           }}
                         >
                           UNIDAD NUEVA
                         </span>
                       )}
-                      <span style={{ ...MONO, fontSize: 10 }}>{haceCuanto(s.createdAt)}</span>
+                      <span style={{ ...MONO, fontSize: 11 }}>{haceCuanto(s.createdAt)}</span>
                     </div>
 
                     <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 6 }}>
                       {s.name}
                     </div>
 
-                    <div style={{ fontSize: 13.5, color: "var(--px-mid)", marginTop: 2, wordBreak: "break-all" }}>
+                    <div style={{ fontSize: 14, color: "var(--px-mid)", marginTop: 2, wordBreak: "break-all" }}>
                       {s.email}
                       {s.phone ? ` · ${s.phone}` : ""}
                     </div>
@@ -237,12 +237,12 @@ export default function SolicitudesDrawer({
                   )}
 
                   {hecha === "aprobada" && (
-                    <div style={{ fontSize: 13.5, color: "oklch(0.42 0.12 150)", flexShrink: 0, maxWidth: 200, lineHeight: 1.5 }}>
+                    <div style={{ fontSize: 14, color: "oklch(0.42 0.12 150)", flexShrink: 0, maxWidth: 200, lineHeight: 1.5 }}>
                       ✓ Aprobado. Le llegó el correo para crear su contraseña.
                     </div>
                   )}
                   {hecha === "rechazada" && (
-                    <div style={{ fontSize: 13.5, color: "var(--px-mid)", flexShrink: 0 }}>
+                    <div style={{ fontSize: 14, color: "var(--px-mid)", flexShrink: 0 }}>
                       Rechazada
                     </div>
                   )}

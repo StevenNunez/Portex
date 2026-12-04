@@ -49,14 +49,14 @@ export default async function VisitantesPage() {
             className="px-tabla-fila" style={{ "--cols": "1.4fr 120px 1fr 100px 140px 36px", "--pad": "11px 32px", borderBottom: "1px solid var(--px-line2)", background: i % 2 ? "var(--px-paper)" : "white", cursor: "pointer" } as CSSProperties}
           >
             <span data-l="NOMBRE" style={{ fontWeight: 500 }}>{r.name}</span>
-            <span data-l="RUT" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5, color: "var(--px-ink2)" }}>
+            <span data-l="RUT" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-ink2)" }}>
               {r.rut ?? "—"}
             </span>
-            <span data-l="MOTIVO" style={{ color: "var(--px-mid)", fontSize: 12.5 }}>{r.reason ?? "—"}</span>
+            <span data-l="MOTIVO" style={{ color: "var(--px-mid)", fontSize: 13 }}>{r.reason ?? "—"}</span>
             <span data-l="UNIDAD" style={{ fontFamily: "var(--font-jetbrains-mono)", fontWeight: 500, fontSize: 12 }}>
               {r.default_unit ?? "—"}
             </span>
-            <span data-l="ÚLTIMA VISITA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5, color: "var(--px-mid)" }}>
+            <span data-l="ÚLTIMA VISITA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-mid)" }}>
               {r.last_seen_at
                 ? new Date(r.last_seen_at).toLocaleDateString("es-CL", { timeZone: "America/Santiago", day: "numeric", month: "short", year: "numeric" })
                 : "Nunca"}

@@ -69,7 +69,7 @@ interface Props {
 
 const MONO: CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10.5,
+  fontSize: 11,
   letterSpacing: "0.08em",
   color: "var(--px-mid)",
 };
@@ -349,7 +349,7 @@ export default function ResidenteHome({
         }}
       >
         <div>
-          <div style={{ fontWeight: 700, fontSize: 19, letterSpacing: "-0.04em" }}>Portex</div>
+          <div style={{ fontWeight: 700, fontSize: 20, letterSpacing: "-0.04em" }}>Portex</div>
           <div style={{ ...MONO, marginTop: 2 }}>
             {(buildingName ?? "MI EDIFICIO").toUpperCase()} · {unit.unitCode}
           </div>
@@ -416,7 +416,7 @@ export default function ResidenteHome({
                 <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 6 }}>
                   Activa los avisos
                 </div>
-                <p style={{ fontSize: 13.5, margin: "0 0 14px", color: "oklch(0.88 0.01 60)", lineHeight: 1.5 }}>
+                <p style={{ fontSize: 14, margin: "0 0 14px", color: "oklch(0.88 0.01 60)", lineHeight: 1.5 }}>
                   {pushState === "bloqueado"
                     ? "Tienes las notificaciones bloqueadas en este navegador. Habilítalas en los ajustes del sitio para enterarte cuando alguien llegue a buscarte."
                     : "Sin esto solo te enteras si tienes la página abierta. Con esto suena el teléfono cuando alguien llega a buscarte."}
@@ -453,7 +453,7 @@ export default function ResidenteHome({
                 <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 500, letterSpacing: "-0.01em" }}>
                   ¿No lo escuchas cuando llega alguien?
                 </summary>
-                <div style={{ fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.65, marginTop: 12 }}>
+                <div style={{ fontSize: 14, color: "var(--px-mid)", lineHeight: 1.65, marginTop: 12 }}>
                   <p style={{ margin: "0 0 10px" }}>
                     El volumen de un aviso lo manda el teléfono, no Portex. Dos cosas lo
                     arreglan y se hacen una sola vez:
@@ -491,7 +491,7 @@ export default function ResidenteHome({
                 <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em" }}>
                   Todo tranquilo
                 </div>
-                <div style={{ fontSize: 13.5, color: "var(--px-mid)", marginTop: 4, lineHeight: 1.5 }}>
+                <div style={{ fontSize: 14, color: "var(--px-mid)", marginTop: 4, lineHeight: 1.5 }}>
                   No hay nadie esperando ni paquetes sin retirar. Cuando alguien llegue a
                   buscarte, aparece acá.
                 </div>
@@ -513,7 +513,7 @@ export default function ResidenteHome({
               }}
             >
               <div>
-                <div style={{ fontSize: 15.5, fontWeight: 600, letterSpacing: "-0.02em" }}>
+                <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em" }}>
                   ¿Esperas a alguien?
                 </div>
                 <div style={{ fontSize: 13, color: "var(--px-mid)", marginTop: 2 }}>
@@ -542,7 +542,7 @@ export default function ResidenteHome({
                     flexShrink: 0,
                     width: 44,
                     height: 44,
-                    borderRadius: 22,
+                    borderRadius: 20,
                     background: showPassForm ? "var(--px-paper)" : "var(--px-ink)",
                     color: showPassForm ? "var(--px-ink)" : "var(--px-bone)",
                     border: showPassForm ? "1px solid var(--px-line)" : "none",
@@ -591,7 +591,7 @@ export default function ResidenteHome({
                       border: "none",
                       borderRadius: 12,
                       font: "inherit",
-                      fontSize: 15.5,
+                      fontSize: 16,
                       fontWeight: 600,
                       cursor: puedeGuardarPase ? "pointer" : "not-allowed",
                     }}
@@ -599,7 +599,7 @@ export default function ResidenteHome({
                     {savingPass ? "Guardando…" : "Dejar el pase listo para hoy"}
                   </button>
                   {passError && (
-                    <div style={{ fontSize: 13.5, color: "var(--px-alert)", textAlign: "center" }}>
+                    <div style={{ fontSize: 14, color: "var(--px-alert)", textAlign: "center" }}>
                       {passError}
                     </div>
                   )}
@@ -868,7 +868,7 @@ function SolicitudViva({
             background: "white",
             color: "var(--px-alert)",
             border: "1px solid var(--px-alert)",
-            borderRadius: 13,
+            borderRadius: 12,
             font: "inherit",
             fontSize: 16,
             fontWeight: 600,
@@ -887,7 +887,7 @@ function SolicitudViva({
             background: "var(--px-ok)",
             color: "white",
             border: "none",
-            borderRadius: 13,
+            borderRadius: 12,
             font: "inherit",
             fontSize: 16,
             fontWeight: 600,

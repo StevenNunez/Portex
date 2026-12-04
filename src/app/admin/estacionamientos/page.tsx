@@ -53,7 +53,7 @@ export default async function EstacionamientosPage() {
       <div style={{ flex: 1, overflow: "auto", padding: spots.length === 0 ? 0 : "20px 32px 40px" }}>
         {spots.length === 0 ? (
           <div style={{ padding: "80px 32px", textAlign: "center", maxWidth: 460, margin: "0 auto" }}>
-            <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 8 }}>
+            <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 8 }}>
               Todavía no hay estacionamientos cargados
             </div>
             <p style={{ fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6, margin: 0 }}>
@@ -92,12 +92,12 @@ export default async function EstacionamientosPage() {
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
-                    <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 19, fontWeight: 600, letterSpacing: "-0.02em" }}>
+                    <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em" }}>
                       {spot.code}
                     </span>
                     <span
                       style={{
-                        fontFamily: "var(--font-jetbrains-mono)", fontSize: 9,
+                        fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                         letterSpacing: "0.08em", padding: "3px 7px", borderRadius: 4,
                         background: prestado ? "oklch(0.95 0.05 150)" : "var(--px-paper)",
                         border: `1px solid ${prestado ? "var(--px-ok)" : "var(--px-line2)"}`,
@@ -120,11 +120,11 @@ export default async function EstacionamientosPage() {
                         <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 14, fontWeight: 600, letterSpacing: "0.04em" }}>
                           {spot.session.plate}
                         </div>
-                        <div style={{ fontSize: 12.5, color: "var(--px-mid)", marginTop: 2 }}>
+                        <div style={{ fontSize: 13, color: "var(--px-mid)", marginTop: 2 }}>
                           {spot.session.driver_name ?? "Sin nombre"}
                           {spot.session.unit_code ? ` · ${spot.session.unit_code}` : ""}
                         </div>
-                        <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-alert)", marginTop: 4, letterSpacing: "0.06em" }}>
+                        <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-alert)", marginTop: 4, letterSpacing: "0.06em" }}>
                           HACE {desde(spot.session.started_at).toUpperCase()}
                         </div>
                       </div>
@@ -133,11 +133,11 @@ export default async function EstacionamientosPage() {
                   ) : (
                     <>
                       <div style={{ flex: 1 }}>
-                        <span style={{ fontSize: 13.5, color: inactivo ? "var(--px-mid)" : "var(--px-ok)", fontWeight: 500 }}>
+                        <span style={{ fontSize: 14, color: inactivo ? "var(--px-mid)" : "var(--px-ok)", fontWeight: 500 }}>
                           {inactivo ? "No disponible" : "Libre"}
                         </span>
                         {prestado && (
-                          <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", marginTop: 3 }}>
+                          <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginTop: 3 }}>
                             HASTA EL {new Date(spot.lent_until as string).toLocaleDateString("es-CL", { timeZone: "America/Santiago", day: "numeric", month: "short" }).toUpperCase()}
                           </div>
                         )}

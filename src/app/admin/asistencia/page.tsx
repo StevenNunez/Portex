@@ -84,7 +84,7 @@ export default async function AsistenciaPage({
                     key={p.dias}
                     href={`/admin/asistencia?dias=${p.dias}`}
                     style={{
-                      padding: "9px 13px", fontSize: 12.5,
+                      padding: "9px 13px", fontSize: 13,
                       fontWeight: activo ? 600 : 400, textDecoration: "none",
                       color: activo ? "var(--px-bone)" : "var(--px-mid)",
                       background: activo ? "var(--px-ink)" : "white",
@@ -143,12 +143,12 @@ export default async function AsistenciaPage({
                       background: "var(--px-paper)", border: "1px solid var(--px-line2)",
                     }}
                   >
-                    <div style={{ width: 34, height: 34, borderRadius: 17, background: "var(--px-ok)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11.5, fontWeight: 600, flexShrink: 0 }}>
+                    <div style={{ width: 34, height: 34, borderRadius: 16, background: "var(--px-ok)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
                       {initials(p.staff.name)}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 13.5, fontWeight: 500 }}>{p.staff.name}</div>
-                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: "var(--px-mid)" }}>
+                      <div style={{ fontSize: 14, fontWeight: 500 }}>{p.staff.name}</div>
+                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
                         {p.staff.role.toUpperCase()} · DESDE {hora(p.checked_in_at)} · {formatoDuracion(minutos)}
                       </div>
                     </div>
@@ -194,12 +194,12 @@ export default async function AsistenciaPage({
                   className="px-tabla-fila" style={{ "--cols": "1fr 130px 110px 110px 130px", "--pad": "11px 20px", borderBottom: i < resumen.length - 1 ? "1px solid var(--px-line2)" : "none" } as CSSProperties}
                 >
                   <div data-l="PERSONA" style={{ display: "flex", alignItems: "center", gap: 9, minWidth: 0 }}>
-                    <div style={{ width: 26, height: 26, borderRadius: 13, background: "var(--px-line)", color: "var(--px-ink2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 600, flexShrink: 0 }}>
+                    <div style={{ width: 26, height: 26, borderRadius: 12, background: "var(--px-line)", color: "var(--px-ink2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 600, flexShrink: 0 }}>
                       {initials(r.name)}
                     </div>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.name}</div>
-                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)" }}>{r.role.toUpperCase()}</div>
+                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>{r.role.toUpperCase()}</div>
                     </div>
                   </div>
                   <span data-l="HORAS" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 13, fontWeight: 500 }}>
@@ -248,10 +248,10 @@ export default async function AsistenciaPage({
                     key={j.id}
                     className="px-tabla-fila" style={{ "--cols": COL, "--pad": "11px 20px", borderBottom: i < jornadas.length - 1 ? "1px solid var(--px-line2)" : "none" } as CSSProperties}
                   >
-                    <span data-l="FECHA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5 }}>{fecha(j.date)}</span>
+                    <span data-l="FECHA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12 }}>{fecha(j.date)}</span>
                     <div data-l="PERSONA" style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{j.staff.name}</div>
-                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)" }}>{j.staff.role.toUpperCase()}</div>
+                      <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{j.staff.name}</div>
+                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>{j.staff.role.toUpperCase()}</div>
                     </div>
                     <span data-l="ENTRADA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12 }}>{hora(j.checked_in_at)}</span>
                     <span data-l="SALIDA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: j.checked_out_at ? "var(--px-ink)" : "var(--px-ok)" }}>

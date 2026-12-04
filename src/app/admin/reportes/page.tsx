@@ -99,7 +99,7 @@ export default async function ReportesPage({
                     href={`/admin/reportes?dias=${p.dias}`}
                     style={{
                       padding: "9px 13px",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: activo ? 600 : 400,
                       textDecoration: "none",
                       color: activo ? "var(--px-bone)" : "var(--px-mid)",
@@ -126,7 +126,7 @@ export default async function ReportesPage({
           ].map(({ label, value, color }) => (
             <div key={label} style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--px-paper)", border: "1px solid var(--px-line)", borderRadius: 8, padding: "7px 14px" }}>
               <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 16, fontWeight: 600, color }}>{value}</span>
-              <span style={{ fontSize: 12.5, color: "var(--px-mid)" }}>{label}</span>
+              <span style={{ fontSize: 13, color: "var(--px-mid)" }}>{label}</span>
             </div>
           ))}
         </div>
@@ -155,21 +155,21 @@ export default async function ReportesPage({
             <span style={{ color: TYPE_COLOR[r.type] ?? "var(--px-mid)", display: "flex" }}>
               <DirIcon type={r.type} />
             </span>
-            <span data-l="FECHA Y HORA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5, color: "var(--px-ink2)" }}>
+            <span data-l="FECHA Y HORA" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-ink2)" }}>
               {fmt(r.recorded_at)}
             </span>
-            <span data-l="TIPO" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: TYPE_COLOR[r.type] ?? "var(--px-mid)" }}>
+            <span data-l="TIPO" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: TYPE_COLOR[r.type] ?? "var(--px-mid)" }}>
               {TYPE_LABEL[r.type] ?? r.type}
             </span>
             <span data-l="NOMBRE" style={{ fontWeight: 500 }}>{r.who}</span>
-            <span data-l="CONTEXTO" style={{ color: "var(--px-mid)", fontSize: 12.5, minWidth: 0 }}>
+            <span data-l="CONTEXTO" style={{ color: "var(--px-mid)", fontSize: 13, minWidth: 0 }}>
               {displayContext(r.context) ?? r.plate ?? "—"}
               {r.authorized_by && (
                 <span
                   style={{
                     display: "block",
                     fontFamily: "var(--font-jetbrains-mono)",
-                    fontSize: 10.5,
+                    fontSize: 11,
                     letterSpacing: "0.05em",
                     marginTop: 2,
                     color: r.authorized_by.startsWith("Sin respuesta")
@@ -184,7 +184,7 @@ export default async function ReportesPage({
             <span data-l="UNIDAD" style={{ fontFamily: "var(--font-jetbrains-mono)", fontWeight: 500, fontSize: 12 }}>
               {r.unit ?? "—"}
             </span>
-            <span data-l="REGISTRADO POR" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11.5, color: "var(--px-mid)" }}>
+            <span data-l="REGISTRADO POR" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-mid)" }}>
               {r.recorded_by ?? "—"}
             </span>
           </div>

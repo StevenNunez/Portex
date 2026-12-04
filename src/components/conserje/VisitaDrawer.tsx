@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { type ActivityItem, type FrequentVisitor, type Resident } from "@/lib/mock-data";
-import { registerEntry } from "@/app/actions";
+import { registerEntry } from "@/app/porteria-actions";
 import {
   checkPassForVisitor,
   createAccessRequest,
@@ -11,7 +11,7 @@ import {
   consumePass,
   type PassCheck,
 } from "@/app/citofono-actions";
-import { lookupVisitorByRut, getParkingForUnit, lookupPlate, type RutLookupResult } from "@/app/actions";
+import { lookupVisitorByRut, getParkingForUnit, lookupPlate, type RutLookupResult } from "@/app/porteria-actions";
 import type { ParkingAvailability } from "@/lib/parking-types";
 import { formatRutInput, isValidRut, normalizeRut } from "@/lib/rut";
 import { useFocusOnOpen, useResetOnOpen, atributosDeCajon } from "@/lib/drawer";
@@ -94,7 +94,7 @@ function EsperaAutorizacion({
           </div>
           <button
             onClick={onCancel}
-            style={{ background: "transparent", border: "1px solid var(--px-line)", borderRadius: 12, padding: "12px 22px", font: "inherit", fontSize: 14.5, color: "var(--px-mid)", cursor: "pointer" }}
+            style={{ background: "transparent", border: "1px solid var(--px-line)", borderRadius: 12, padding: "12px 22px", font: "inherit", fontSize: 15, color: "var(--px-mid)", cursor: "pointer" }}
           >
             Cancelar
           </button>
@@ -133,7 +133,7 @@ function EsperaAutorizacion({
           </div>
           <button
             onClick={onClose}
-            style={{ background: "var(--px-ink)", color: "var(--px-bone)", border: "none", borderRadius: 13, padding: "14px 30px", font: "inherit", fontSize: 15.5, fontWeight: 600, cursor: "pointer" }}
+            style={{ background: "var(--px-ink)", color: "var(--px-bone)", border: "none", borderRadius: 12, padding: "14px 30px", font: "inherit", fontSize: 16, fontWeight: 600, cursor: "pointer" }}
           >
             Entendido
           </button>
@@ -154,14 +154,14 @@ function EsperaAutorizacion({
           <div style={{ display: "flex", gap: 10, width: "100%", maxWidth: 420 }}>
             <button
               onClick={onClose}
-              style={{ flex: 1, background: "white", border: "1px solid var(--px-line)", borderRadius: 13, padding: "14px", font: "inherit", fontSize: 15.5, fontWeight: 500, color: "var(--px-ink2)", cursor: "pointer" }}
+              style={{ flex: 1, background: "white", border: "1px solid var(--px-line)", borderRadius: 12, padding: "14px", font: "inherit", fontSize: 16, fontWeight: 500, color: "var(--px-ink2)", cursor: "pointer" }}
             >
               No entra
             </button>
             <button
               onClick={onRegisterAnyway}
               disabled={saving}
-              style={{ flex: 1.3, background: "var(--px-ink)", color: "var(--px-bone)", border: "none", borderRadius: 13, padding: "14px", font: "inherit", fontSize: 15.5, fontWeight: 600, cursor: saving ? "default" : "pointer" }}
+              style={{ flex: 1.3, background: "var(--px-ink)", color: "var(--px-bone)", border: "none", borderRadius: 12, padding: "14px", font: "inherit", fontSize: 16, fontWeight: 600, cursor: saving ? "default" : "pointer" }}
             >
               {saving ? "Guardando…" : "Registrar igual"}
             </button>
@@ -174,7 +174,7 @@ function EsperaAutorizacion({
 
 const LABEL: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8,
+  fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)", marginBottom: 8,
 };
 
 interface VisitaDrawerProps {
@@ -679,7 +679,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                 <div style={{ fontSize: 14, fontWeight: 600, color: "var(--px-alert)" }}>
                   {parkingResult.error}
                 </div>
-                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: "var(--px-ink2)", marginTop: 3 }}>
+                <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-ink2)", marginTop: 3 }}>
                   EL INGRESO SÍ QUEDÓ REGISTRADO
                 </div>
               </div>
@@ -805,7 +805,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                       background: known.pass ? "var(--px-ok)" : "var(--px-ink)",
                       color: known.pass ? "white" : "var(--px-bone)",
                       border: "none", borderRadius: 12,
-                      font: "inherit", fontSize: 15.5, fontWeight: 600, cursor: "pointer",
+                      font: "inherit", fontSize: 16, fontWeight: 600, cursor: "pointer",
                     }}
                   >
                     Sí, es esa persona
@@ -850,7 +850,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                           {[v.unit, v.reason].filter(Boolean).join(" · ")}
                         </div>
                       </div>
-                      <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)", background: "var(--px-paper)", padding: "3px 8px", borderRadius: 6, border: "1px solid var(--px-line2)", flexShrink: 0 }}>
+                      <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", background: "var(--px-paper)", padding: "3px 8px", borderRadius: 6, border: "1px solid var(--px-line2)", flexShrink: 0 }}>
                         frecuente
                       </span>
                     </button>
@@ -875,7 +875,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                         background: motivo === m ? "var(--px-ink)" : "white",
                         color: motivo === m ? "var(--px-bone)" : "var(--px-ink2)",
                         border: motivo === m ? "none" : "1px solid var(--px-line)",
-                        borderRadius: 11, font: "inherit", fontSize: 14.5,
+                        borderRadius: 12, font: "inherit", fontSize: 15,
                         fontWeight: motivo === m ? 600 : 500, cursor: "pointer",
                       }}
                     >
@@ -985,7 +985,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                     <div style={{ fontSize: 14, fontWeight: 600 }}>
                       Auto registrado del {autoDeResidente.unitCode}
                     </div>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: "var(--px-ink2)", marginTop: 2 }}>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-ink2)", marginTop: 2 }}>
                       {autoDeResidente.residentName.toUpperCase()}
                       {autoDeResidente.model ? ` · ${autoDeResidente.model.toUpperCase()}` : ""}
                     </div>
@@ -1024,10 +1024,10 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                           )}
                         </span>
                         <span style={{ minWidth: 0 }}>
-                          <span style={{ display: "block", fontSize: 14.5, fontWeight: 600 }}>
+                          <span style={{ display: "block", fontSize: 15, fontWeight: 600 }}>
                             Estacionamiento {parking.suggestion.spot.code}
                           </span>
-                          <span style={{ display: "block", fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: "var(--px-mid)", marginTop: 2 }}>
+                          <span style={{ display: "block", fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginTop: 2 }}>
                             {parking.suggestion.reason === "prestado"
                               ? `PRESTADO POR EL ${parking.suggestion.spot.unit_code ?? ""}`
                               : parking.suggestion.reason === "unidad"
@@ -1052,7 +1052,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                         <div style={{ fontSize: 14, fontWeight: 600, color: "var(--px-alert)" }}>
                           Sin estacionamiento disponible
                         </div>
-                        <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: "var(--px-ink2)", marginTop: 2 }}>
+                        <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-ink2)", marginTop: 2 }}>
                           {parking.unitSpot?.occupied ? `${parking.unitSpot.code} OCUPADO · ` : ""}
                           {parking.totalVisitorSpots === 0
                             ? "EL EDIFICIO NO TIENE CUPOS DE VISITA"
@@ -1085,7 +1085,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
                   </svg>
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: 14.5, fontWeight: 600, color: "var(--px-ink)" }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: "var(--px-ink)" }}>
                     Visita anunciada por {passCheck.authorizedBy}
                   </div>
                   <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-ink2)", marginTop: 2 }}>
@@ -1097,7 +1097,7 @@ export default function VisitaDrawer({ open, onClose, onRegistered, residents, f
             )}
 
             {(waitError || saveError) && (
-              <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 13.5, color: "var(--px-alert)" }}>
+              <div role="alert" style={{ marginBottom: 12, padding: "11px 14px", borderRadius: 12, background: "oklch(0.96 0.03 25)", border: "1px solid var(--px-alert)", fontSize: 14, color: "var(--px-alert)" }}>
                 {saveError ?? waitError}
               </div>
             )}

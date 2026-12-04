@@ -1,8 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { createServerClient } from "@supabase/ssr";
 import { createServerClient as createServiceClient } from "@/lib/supabase-server";
 import {
   avisarPorteriaDeSolicitud,
@@ -14,8 +12,9 @@ import {
 import { invitarResidente, organizacionDelUsuario } from "@/lib/invitaciones";
 import { unidadCanonica } from "@/lib/residentes";
 import { cerrarPrestamosVencidos } from "@/lib/parking";
-import type { Database } from "@/lib/database.types";
 import { fallo } from "@/lib/errores-servidor";
+import { getSesion, getSessionUser } from "@/lib/sesion";
+import { esAdmin, puedePorteria } from "@/lib/permisos";
 
 /**
  * El autorregistro: el vecino pide, la portería decide.
@@ -28,57 +27,15 @@ import { fallo } from "@/lib/errores-servidor";
 
 // ── Sesión ────────────────────────────────────────────────────────
 
-async function getSessionUser() {
-  const cookieStore = await cookies();
-  const supabase = createServerClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() { return cookieStore.getAll(); },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          } catch {}
-        },
-      },
-    }
-  );
-  const { data: { user } } = await supabase.auth.getUser();
-  return user;
-}
-
 /** Quién revisa: conserje o administrador del edificio. Nadie más. */
 async function getRevisor() {
-  const user = await getSessionUser();
-  if (!user) return null;
-
-  const db = createServiceClient();
-  const { data: profile } = await db
-    .from("profiles")
-    .select("organization_id, full_name, role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!profile?.organization_id) return null;
-  if (profile.role !== "conserje" && profile.role !== "admin") return null;
-
-  const { data: building } = await db
-    .from("buildings")
-    .select("id")
-    .eq("organization_id", profile.organization_id)
-    .limit(1)
-    .maybeSingle();
-
-  if (!building) return null;
-
+  const s = await getSesion();
+  if (!s?.organizationId || !s.buildingId || !puedePorteria(s.role)) return null;
   return {
-    userId: user.id,
-    nombre: profile.full_name ?? user.email ?? "Portería",
-    organizationId: profile.organization_id,
-    buildingId: building.id,
+    userId: s.user.id,
+    nombre: s.fullName ?? s.user.email ?? "Portería",
+    organizationId: s.organizationId,
+    buildingId: s.buildingId,
   };
 }
 
@@ -309,32 +266,17 @@ export async function verCodigoEdificio(): Promise<{ codigo: string | null }> {
 }
 
 export async function cambiarCodigoEdificio(): Promise<{ ok: boolean; codigo?: string; error?: string }> {
-  const user = await getSessionUser();
-  if (!user) return { ok: false, error: "No autenticado" };
-
-  const db = createServiceClient();
-  const { data: profile } = await db
-    .from("profiles")
-    .select("organization_id, role")
-    .eq("id", user.id)
-    .maybeSingle();
+  const s = await getSesion();
+  if (!s) return { ok: false, error: "No autenticado" };
 
   // Regenerar invalida todos los carteles impresos del edificio: eso lo
   // decide quien administra, no quien está de turno.
-  if (profile?.role !== "admin" || !profile.organization_id) {
+  if (!esAdmin(s.role) || !s.organizationId) {
     return { ok: false, error: "Solo el administrador puede cambiar el código" };
   }
+  if (!s.buildingId) return { ok: false, error: "Edificio no encontrado" };
 
-  const { data: building } = await db
-    .from("buildings")
-    .select("id")
-    .eq("organization_id", profile.organization_id)
-    .limit(1)
-    .maybeSingle();
-
-  if (!building) return { ok: false, error: "Edificio no encontrado" };
-
-  const codigo = await regenerarCodigo(building.id);
+  const codigo = await regenerarCodigo(s.buildingId);
   if (!codigo) return { ok: false, error: "No se pudo generar un código nuevo" };
 
   revalidatePath("/admin/config");

@@ -11,6 +11,10 @@ Qué hace hoy:
 - Estacionamientos de visita, incluidos los que un residente presta mientras no usa el suyo.
 - Asistencia del personal: jardinero, aseo y mantención marcan con su RUT; el administrador ve horas y atrasos.
 - Avisos del edificio: cortes de agua, ascensor en mantención, el proveedor que llegó a trabajar.
+- Padrón de residentes: se importa desde Excel y se exporta cuando quieras; los vecinos pueden darse de alta con un cartel QR que aprueba el conserje.
+- Turnos y ficha del personal; reportes de 7, 30 o 90 días descargables en Excel.
 
-Quién lo hace: Teo Labs (https://www.teolabs.app). Contacto: portex@teolabs.app
-Estado: en marcha blanca, sin cobro mientras dure.
+Todavía no hace (en desarrollo): panel multi-edificio, pautas de aseo/jardinería/mantención y funcionar sin internet.
+
+Quién lo hace: Teo Labs (https://www.teolabs.app), desde La Serena, Chile. Contacto: portex@teolabs.app
+Precios: por edificio, no por usuario. Esencial $49.900/mes (hasta 80 unidades), Profesional $129.900/mes (81–300), Inmobiliaria a medida. Los primeros 30 días son gratis, sin tarjeta y sin permanencia.

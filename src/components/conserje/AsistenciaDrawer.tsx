@@ -41,7 +41,7 @@ const DRAWER: React.CSSProperties = {
 
 const MONO: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono)",
-  fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)",
+  fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)",
 };
 
 const TECLAS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "K", "0", "←"];
@@ -126,7 +126,7 @@ export default function AsistenciaDrawer({ open, onClose, present, onMarked }: P
               {result ? "" : "Marcar asistencia"}
             </h2>
             {!result && (
-              <div style={{ fontSize: 13.5, color: "var(--px-mid)", marginTop: 3 }}>
+              <div style={{ fontSize: 14, color: "var(--px-mid)", marginTop: 3 }}>
                 Personal del edificio · tu RUT marca entrada o salida
               </div>
             )}
@@ -171,7 +171,7 @@ export default function AsistenciaDrawer({ open, onClose, present, onMarked }: P
                     background: atrasado ? "oklch(0.95 0.05 28)" : "oklch(0.95 0.05 150)",
                     border: `1px solid ${atrasado ? "var(--px-alert)" : "var(--px-ok)"}`,
                     color: atrasado ? "var(--px-alert)" : "oklch(0.42 0.12 150)",
-                    fontSize: 14.5, fontWeight: 500,
+                    fontSize: 15, fontWeight: 500,
                   }}
                 >
                   {atrasado
@@ -181,7 +181,7 @@ export default function AsistenciaDrawer({ open, onClose, present, onMarked }: P
               )}
 
               {!entrada && result.workedMinutes != null && (
-                <div style={{ padding: "10px 18px", borderRadius: 999, background: "white", border: "1px solid var(--px-line)", fontSize: 14.5 }}>
+                <div style={{ padding: "10px 18px", borderRadius: 999, background: "white", border: "1px solid var(--px-line)", fontSize: 15 }}>
                   Jornada de <strong>{duracion(result.workedMinutes)}</strong>
                   {result.earlyLeaveMinutes
                     ? ` · ${duracion(result.earlyLeaveMinutes)} antes de que terminara su turno`
@@ -264,7 +264,7 @@ export default function AsistenciaDrawer({ open, onClose, present, onMarked }: P
                   EN EL EDIFICIO · {present.length}
                 </div>
                 {present.length === 0 ? (
-                  <div style={{ fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.5 }}>
+                  <div style={{ fontSize: 14, color: "var(--px-mid)", lineHeight: 1.5 }}>
                     Nadie del personal tiene jornada abierta ahora.
                   </div>
                 ) : (

@@ -81,15 +81,15 @@ export default async function AvisosPage() {
                   </span>
 
                   <div data-l="AVISO" style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 500, fontSize: 13.5 }}>{a.title}</div>
+                    <div style={{ fontWeight: 500, fontSize: 14 }}>{a.title}</div>
                     {a.body && (
-                      <div style={{ fontSize: 12.5, color: "var(--px-mid)", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <div style={{ fontSize: 13, color: "var(--px-mid)", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {a.body}
                       </div>
                     )}
                   </div>
 
-                  <span data-l="ALCANCE" style={{ fontSize: 12.5, color: "var(--px-ink2)" }}>
+                  <span data-l="ALCANCE" style={{ fontSize: 13, color: "var(--px-ink2)" }}>
                     {a.scope === "edificio" ? "Todo el edificio" : a.unit_code}
                     <span style={{ color: "var(--px-mid)" }}>
                       {a.source === "porteria" ? " · portería" : ""}
@@ -103,7 +103,7 @@ export default async function AvisosPage() {
 
                   <span data-l="ESTADO">
                     <span style={{
-                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.06em",
+                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.06em",
                       padding: "3px 7px", borderRadius: 4,
                       color: a.cancelled_at ? "var(--px-alert)" : activo ? "oklch(0.48 0.14 75)" : "var(--px-mid)",
                       background: a.cancelled_at ? "oklch(0.96 0.05 28)" : activo ? "oklch(0.95 0.06 75)" : "var(--px-line2)",

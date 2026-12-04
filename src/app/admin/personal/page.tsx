@@ -77,7 +77,7 @@ export default async function PersonalPage() {
               padding: "18px 20px",
             }}
           >
-            <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 4 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>
               Dar acceso a alguien del equipo
             </div>
             <p style={{ margin: "0 0 14px", fontSize: 13, color: "var(--px-mid)", lineHeight: 1.6 }}>

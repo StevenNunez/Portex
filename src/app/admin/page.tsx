@@ -138,7 +138,7 @@ export default async function AdminPage() {
                 display: "block",
               }}
             >
-              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
+              <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
                 {k.label}
               </div>
               <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: "-0.025em", marginTop: 2 }}>
@@ -200,7 +200,7 @@ export default async function AdminPage() {
                         background: "var(--px-alert)", borderRadius: "3px 3px 0 0", opacity: 0.85, minHeight: 2,
                       }} />
                     </div>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, color: "var(--px-mid)" }}>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
                       {String(h.hour).padStart(2, "0")}
                     </div>
                   </div>
@@ -251,7 +251,7 @@ export default async function AdminPage() {
                     border: `1px solid ${s.status === "activo" ? "oklch(0.88 0.07 145)" : "var(--px-line2)"}`,
                   }}>
                     <div style={{
-                      width: 30, height: 30, borderRadius: 15,
+                      width: 30, height: 30, borderRadius: 16,
                       background: s.status === "activo" ? "oklch(0.90 0.07 145)" : "var(--px-line)",
                       color: s.status === "activo" ? "oklch(0.35 0.12 145)" : "var(--px-ink2)",
                       display: "flex", alignItems: "center", justifyContent: "center",
@@ -260,10 +260,10 @@ export default async function AdminPage() {
                       {initials(s.staff.name)}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {s.staff.name}
                       </div>
-                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10, color: "var(--px-mid)" }}>
+                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
                         {s.start_time.slice(0, 5)} – {s.end_time.slice(0, 5)}
                         {s.location && ` · ${s.location}`}
                       </div>
@@ -306,7 +306,7 @@ export default async function AdminPage() {
                   {new Date(a.recorded_at).toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hour12: false })}
                 </span>
                 <span style={{
-                  fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.05em",
+                  fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.05em",
                   padding: "2px 6px", borderRadius: 4,
                   background: "var(--px-line2)", color: "var(--px-mid)",
                 }}>

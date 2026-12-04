@@ -95,7 +95,7 @@ function FilterSelect({
           color: value !== "" ? "var(--px-bone)" : "var(--px-ink2)",
           border: value !== "" ? "1.5px solid var(--px-ink)" : "1px solid var(--px-line)",
           borderRadius: 8, padding: "7px 30px 7px 12px",
-          fontSize: 12.5, fontWeight: 500,
+          fontSize: 13, fontWeight: 500,
           fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
           cursor: "pointer", outline: "none",
         }}
@@ -454,7 +454,7 @@ export default function ResidentesClient({
                 <span data-l="TIPO">
                   {tipo ? (
                     <span style={{
-                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5,
+                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                       padding: "2px 7px", borderRadius: 4, letterSpacing: "0.05em",
                       color: TIPO_COLOR[tipo] ?? "var(--px-mid)",
                       background: TIPO_BG[tipo] ?? "var(--px-line2)",
@@ -463,7 +463,7 @@ export default function ResidentesClient({
                     </span>
                   ) : otrosTags.length > 0 ? (
                     <span style={{
-                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5,
+                      fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                       padding: "2px 7px", borderRadius: 4,
                       color: "var(--px-mid)", background: "var(--px-line2)",
                     }}>
@@ -520,7 +520,7 @@ export default function ResidentesClient({
                               : "Nunca se le mandó invitación al portal"
                         }
                         style={{
-                          fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5,
+                          fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                           letterSpacing: "0.05em", padding: "3px 7px", borderRadius: 4,
                           color: ACCESO_COLOR[acc], background: ACCESO_BG[acc],
                           whiteSpace: "nowrap",
@@ -534,7 +534,7 @@ export default function ResidentesClient({
 
                 <span data-l="ESTADO">
                   <span style={{
-                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 10,
+                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                     letterSpacing: "0.06em", padding: "3px 8px", borderRadius: 4,
                     color: STATUS_COLOR[r.status] ?? "var(--px-mid)",
                     background: STATUS_BG[r.status] ?? "var(--px-line2)",
@@ -609,7 +609,7 @@ export default function ResidentesClient({
           inviteDone ? (
             <div style={{ padding: "8px 0 4px" }}>
               <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>Invitación enviada</div>
-              <p style={{ fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.55, margin: "0 0 18px" }}>
+              <p style={{ fontSize: 14, color: "var(--px-mid)", lineHeight: 1.55, margin: "0 0 18px" }}>
                 {inviting.name} va a recibir un correo para crear su contraseña. Desde ese momento
                 puede autorizar visitas a la unidad {inviting.unit_code} desde su teléfono.
               </p>
@@ -619,7 +619,7 @@ export default function ResidentesClient({
             </div>
           ) : (
             <form onSubmit={handleInvite}>
-              <p style={{ fontSize: 13.5, color: "var(--px-mid)", lineHeight: 1.55, margin: "0 0 16px" }}>
+              <p style={{ fontSize: 14, color: "var(--px-mid)", lineHeight: 1.55, margin: "0 0 16px" }}>
                 El residente recibe un correo, crea su contraseña y queda ligado a la unidad{" "}
                 {inviting.unit_code}. Ahí puede anunciar visitas y aprobar a quien llegue a buscarlo.
               </p>
@@ -632,13 +632,13 @@ export default function ResidentesClient({
               {correoDeResidente(inviting) && !editandoCorreo ? (
                 <div
                   style={{
-                    marginBottom: 16, padding: "12px 14px", borderRadius: 9,
+                    marginBottom: 16, padding: "12px 14px", borderRadius: 10,
                     background: "var(--px-paper)", border: "1px solid var(--px-line2)",
                     display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10,
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
                       SE ENVÍA A
                     </div>
                     <div style={{ fontSize: 14, fontWeight: 500, marginTop: 2, wordBreak: "break-all" }}>
@@ -650,7 +650,7 @@ export default function ResidentesClient({
                     onClick={() => setEditandoCorreo(true)}
                     style={{
                       flexShrink: 0, background: "none", border: "1px solid var(--px-line)",
-                      borderRadius: 7, padding: "6px 10px", fontSize: 12,
+                      borderRadius: 8, padding: "6px 10px", fontSize: 12,
                       color: "var(--px-mid)", cursor: "pointer",
                       fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
                     }}
@@ -764,7 +764,7 @@ export default function ResidentesClient({
               {/* Se explica acá porque "pendiente" e "inactivo" no significan
                   nada por sí solos. Un residente nuevo entra activo sin que
                   nadie elija: esto es para el día que alguien se muda. */}
-              <div style={{ fontSize: 11.5, color: "var(--px-mid)", margin: "-2px 0 8px", lineHeight: 1.5 }}>
+              <div style={{ fontSize: 12, color: "var(--px-mid)", margin: "-2px 0 8px", lineHeight: 1.5 }}>
                 Activo: vive acá. Pendiente: aún no confirma. Inactivo: se mudó — deja de
                 aparecer en portería, pero su historial se conserva.
               </div>

@@ -1,20 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { inviteConserje } from "@/app/actions";
+import { inviteConserje } from "@/app/onboarding-actions";
+import { CAMPO } from "@/components/ui/estilos";
 
-const INPUT: React.CSSProperties = {
-  flex: 1,
-  minWidth: 180,
-  padding: "9px 14px",
-  fontSize: 13,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 8,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-};
+const INPUT: React.CSSProperties = { ...CAMPO, width: undefined, flex: 1, minWidth: 180, padding: "9px 14px" };
 
 export default function InviteStaffForm({ organizationId }: { organizationId: string }) {
   const [name, setName]   = useState("");

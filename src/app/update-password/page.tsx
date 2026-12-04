@@ -6,22 +6,12 @@ import Link from "next/link";
 import type { User } from "@supabase/supabase-js";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import { leerInvitacion } from "@/lib/invitacion-datos";
-import { syncInvitedProfile, datosDeInvitacion } from "@/app/actions";
+import { syncInvitedProfile, datosDeInvitacion } from "@/app/onboarding-actions";
 import MarcaPortex from "@/components/MarcaPortex";
 import { mensajeParaPersona } from "@/lib/errores";
+import { CAMPO_TACTIL } from "@/components/ui/estilos";
 
-const INPUT: CSSProperties = {
-  width: "100%",
-  padding: "10px 14px",
-  fontSize: 14,
-  fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
-  border: "1px solid var(--px-line)",
-  borderRadius: 8,
-  outline: "none",
-  background: "white",
-  color: "var(--px-ink)",
-  letterSpacing: "-0.005em",
-};
+const INPUT: CSSProperties = CAMPO_TACTIL;
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -218,25 +208,25 @@ export default function UpdatePasswordPage() {
             {contexto?.email && (
               <div
                 style={{
-                  marginBottom: 24, padding: "12px 14px", borderRadius: 9,
+                  marginBottom: 24, padding: "12px 14px", borderRadius: 10,
                   background: "var(--px-paper)", border: "1px solid var(--px-line2)",
                   display: "flex", flexDirection: "column", gap: 8,
                 }}
               >
                 <div>
-                  <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
+                  <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
                     TU CUENTA
                   </div>
-                  <div style={{ fontSize: 13.5, fontWeight: 500, marginTop: 2, wordBreak: "break-all" }}>
+                  <div style={{ fontSize: 14, fontWeight: 500, marginTop: 2, wordBreak: "break-all" }}>
                     {contexto.email}
                   </div>
                 </div>
                 {(contexto.buildingName || contexto.orgName) && (
                   <div>
-                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
+                    <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
                       EDIFICIO
                     </div>
-                    <div style={{ fontSize: 13.5, fontWeight: 500, marginTop: 2 }}>
+                    <div style={{ fontSize: 14, fontWeight: 500, marginTop: 2 }}>
                       {contexto.buildingName ?? contexto.orgName}
                     </div>
                   </div>

@@ -327,7 +327,7 @@ export default function ImportResidentesButton() {
                 onClick={downloadTemplate}
                 style={{
                   flexShrink: 0, background: "var(--px-paper)", border: "1px solid var(--px-line)",
-                  borderRadius: 8, padding: "8px 14px", fontSize: 12.5, fontWeight: 500,
+                  borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 500,
                   fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
                   cursor: "pointer", color: "var(--px-ink)",
                   display: "flex", alignItems: "center", gap: 6,
@@ -343,7 +343,7 @@ export default function ImportResidentesButton() {
             {/* Las instrucciones a la vista, no escondidas en una segunda hoja
                 del archivo que nadie abre. */}
             <details style={{ marginBottom: 20 }}>
-              <summary style={{ fontSize: 12.5, color: "var(--px-mid)", cursor: "pointer", listStyle: "none" }}>
+              <summary style={{ fontSize: 13, color: "var(--px-mid)", cursor: "pointer", listStyle: "none" }}>
                 ¿Qué va en cada columna? ▾
               </summary>
               <div style={{ marginTop: 10, border: "1px solid var(--px-line)", borderRadius: 8, overflow: "hidden" }}>
@@ -366,7 +366,7 @@ export default function ImportResidentesButton() {
                     </span>
                     <span style={{ color: "var(--px-mid)", lineHeight: 1.5 }}>
                       {ins.desc}
-                      <span style={{ display: "block", fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, marginTop: 2 }}>
+                      <span style={{ display: "block", fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, marginTop: 2 }}>
                         {ins.ejemplos}
                       </span>
                     </span>
@@ -402,7 +402,7 @@ export default function ImportResidentesButton() {
                 <div style={{ fontSize: 13, fontWeight: 500, color: "var(--px-ink2)" }}>
                   Arrastra tu archivo aquí o haz clic para seleccionar
                 </div>
-                <div style={{ fontSize: 11.5, color: "var(--px-mid)", marginTop: 4 }}>
+                <div style={{ fontSize: 12, color: "var(--px-mid)", marginTop: 4 }}>
                   .xlsx · .csv
                 </div>
                 <input
@@ -448,7 +448,7 @@ export default function ImportResidentesButton() {
                     display: "grid",
                     gridTemplateColumns: "72px 1fr 110px 100px 78px",
                     padding: "7px 12px",
-                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5,
+                    fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                     letterSpacing: "0.08em", color: "var(--px-mid)",
                     background: "var(--px-paper)", gap: 8,
                     borderBottom: "1px solid var(--px-line)",
@@ -474,7 +474,7 @@ export default function ImportResidentesButton() {
                         }}
                       >
                         {r._err ? (
-                          <span style={{ gridColumn: "1 / -1", color: "var(--px-alert)", fontSize: 11.5, fontFamily: "var(--font-jetbrains-mono)" }}>
+                          <span style={{ gridColumn: "1 / -1", color: "var(--px-alert)", fontSize: 12, fontFamily: "var(--font-jetbrains-mono)" }}>
                             ✕ Fila {i + 2}: {r._err}
                             {(r.torre || r.depto || r.name) && (
                               <span style={{ color: "var(--px-mid)", marginLeft: 6 }}>
@@ -484,7 +484,7 @@ export default function ImportResidentesButton() {
                           </span>
                         ) : (
                           <>
-                            <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontWeight: 700, fontSize: 11.5 }}>
+                            <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontWeight: 700, fontSize: 12 }}>
                               {r.unitCode}
                             </span>
                             <span style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -493,7 +493,7 @@ export default function ImportResidentesButton() {
                             <span>
                               {r.tipo ? (
                                 <span style={{
-                                  fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.05em",
+                                  fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.05em",
                                   padding: "2px 7px", borderRadius: 4,
                                   color: TIPO_STYLE[r.tipo]?.color ?? "var(--px-mid)",
                                   background: TIPO_STYLE[r.tipo]?.bg ?? "var(--px-line2)",
@@ -504,11 +504,11 @@ export default function ImportResidentesButton() {
                                 <span style={{ color: "var(--px-mid)", fontFamily: "var(--font-jetbrains-mono)", fontSize: 11 }}>—</span>
                               )}
                             </span>
-                            <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 10.5, color: "var(--px-ink2)" }}>
+                            <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-ink2)" }}>
                               {r.rut || "—"}
                             </span>
                             <span style={{
-                              fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.05em",
+                              fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.05em",
                               padding: "2px 6px", borderRadius: 4,
                               color: STATUS_COLOR[r.status], background: STATUS_BG[r.status],
                             }}>

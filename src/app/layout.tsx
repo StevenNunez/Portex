@@ -98,6 +98,12 @@ export default function RootLayout({
       name: "Teo Labs",
       url: "https://www.teolabs.app",
       email: "portex@teolabs.app",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "La Serena",
+        addressRegion: "Coquimbo",
+        addressCountry: "CL",
+      },
     },
   };
 

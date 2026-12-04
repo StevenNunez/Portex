@@ -135,7 +135,7 @@ export default function AddResidenteButton() {
                 display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10,
               }}
             >
-              <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 9.5, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
+              <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--px-mid)" }}>
                 QUEDA COMO
               </span>
               <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 15, fontWeight: 700 }}>
@@ -143,7 +143,7 @@ export default function AddResidenteButton() {
               </span>
             </div>
             {yaExiste && (
-              <div style={{ marginTop: 6, fontSize: 12.5, color: "var(--px-alert)", lineHeight: 1.5 }}>
+              <div style={{ marginTop: 6, fontSize: 13, color: "var(--px-alert)", lineHeight: 1.5 }}>
                 Ese departamento ya está en el padrón. Búscalo en la lista y edítalo,
                 o revisa el número.
               </div>
@@ -163,7 +163,7 @@ export default function AddResidenteButton() {
             </span>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
               placeholder="correo@ejemplo.com" style={FIELD} /></label>
-            <div style={{ fontSize: 11.5, color: "var(--px-mid)", marginTop: 4, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: "var(--px-mid)", marginTop: 4, lineHeight: 1.5 }}>
               Sin correo queda en el padrón, pero no puede autorizar visitas ni recibir avisos.
               Se puede agregar después.
             </div>

@@ -78,7 +78,7 @@ export default function PantallaDeError({
           textAlign: "center",
         }}
       >
-        <h1 style={{ margin: 0, fontSize: 19, fontWeight: 700, letterSpacing: "-0.03em" }}>
+        <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, letterSpacing: "-0.03em" }}>
           {vieja ? "Hay una versión nueva de Portex" : "No pudimos cargar esta pantalla"}
         </h1>
         <p style={{ margin: "10px 0 0", fontSize: 15, lineHeight: 1.55, color: "#5A5652" }}>

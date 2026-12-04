@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getUserContext } from "@/lib/user-context";
 import { createServerClient as createServiceClient } from "@/lib/supabase-server";
 import { fallo } from "@/lib/errores-servidor";
+import { esAdmin } from "@/lib/permisos";
 
 /**
  * La configuración que antes solo se podía mirar.
@@ -24,7 +25,7 @@ export async function guardarEdificio(input: {
   orgName?: string;
 }): Promise<Resultado> {
   const ctx = await getUserContext();
-  if (!ctx || ctx.role !== "admin") return { ok: false, error: SOLO_ADMIN };
+  if (!ctx || !esAdmin(ctx.role)) return { ok: false, error: SOLO_ADMIN };
   if (!ctx.buildingId) return { ok: false, error: "Edificio no encontrado" };
 
   const nombre = input.name.trim();

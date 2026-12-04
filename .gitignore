@@ -33,8 +33,8 @@ AGENTS.md
 PLAN.md
 
 # ── Datos de prueba ─────────────────────────────────────────────
-# Los seeds del tenant demo crean usuarios con clave en texto plano
-# (PortexDemo2026). Se corren a mano desde el SQL Editor; no se publican.
+# Los seeds del tenant demo crean los usuarios con una clave
+# al azar; la de verdad la pone scripts/clave-demo.mjs desde DEMO_PASSWORD.
 supabase/seed_demo*.sql
 supabase/fix_demo_ruts.sql
 
@@ -45,3 +45,6 @@ Thumbs.db
 npm-debug.log*
 .idea
 .vscode
+
+# Ayudantes locales (sesión demo para pruebas). Nunca al repo.
+/.local

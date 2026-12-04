@@ -18,7 +18,7 @@ export default function TerminosPage() {
     >
       <Section n="01" title="Quién presta el servicio">
         <P>
-          Portex es un producto de <Strong>Teo Labs</Strong>, con domicilio en Santiago de Chile.
+          Portex es un producto de <Strong>Teo Labs</Strong>, con domicilio en La Serena, Chile.
           Cuando estos términos dicen &ldquo;nosotros&rdquo; se refieren a Teo Labs; cuando dicen
           &ldquo;tú&rdquo; o &ldquo;el cliente&rdquo;, a la comunidad, administración o empresa que
           contrata Portex y a las personas que usan el sistema en su nombre.
@@ -192,7 +192,7 @@ export default function TerminosPage() {
       <Section n="12" title="Ley aplicable">
         <P>
           Estos términos se rigen por la ley chilena. Cualquier diferencia que no logremos resolver
-          conversando se somete a los tribunales ordinarios de justicia de Santiago de Chile.
+          conversando se somete a los tribunales ordinarios de justicia de La Serena, Chile.
         </P>
       </Section>
     </LegalDoc>

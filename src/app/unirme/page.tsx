@@ -41,7 +41,7 @@ export default function UnirmeSinCodigoPage() {
           padding: "32px 28px",
         }}
       >
-        <h1 style={{ margin: "0 0 8px", fontSize: 21, fontWeight: 700, letterSpacing: "-0.03em" }}>
+        <h1 style={{ margin: "0 0 8px", fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em" }}>
           El código de tu edificio
         </h1>
         <p style={{ margin: "0 0 22px", fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>

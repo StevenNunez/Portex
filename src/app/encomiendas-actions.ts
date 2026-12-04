@@ -14,6 +14,7 @@ import {
   type ParcelRow,
 } from "@/lib/encomiendas";
 import { getResidentIdsForProfile } from "@/lib/citofono";
+import { puedePorteria } from "@/lib/permisos";
 
 /**
  * Entrega de encomiendas y el escáner de portería.
@@ -26,7 +27,7 @@ import { getResidentIdsForProfile } from "@/lib/citofono";
 async function contextoPorteria() {
   const ctx = await getUserContext();
   if (!ctx) return { error: "Sesión expirada. Vuelve a entrar." as const };
-  if (ctx.role !== "conserje" && ctx.role !== "admin") {
+  if (!puedePorteria(ctx.role)) {
     return { error: "Solo la portería puede hacer esto" as const };
   }
   if (!ctx.buildingId) return { error: "Edificio no encontrado" as const };
