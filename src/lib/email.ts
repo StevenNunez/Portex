@@ -301,12 +301,53 @@ export async function enviarRecuperacion(datos: {
   await enviar({ to: datos.to, subject: "Recupera tu contraseña de Portex", html, text });
 }
 
-// ── Lo único que sigue mandando Supabase ─────────────────────────────────────
+// ── Código para confirmar la cuenta (registro) ───────────────────────────────
 //
-// La confirmación de correo del registro (Confirm signup): la dispara `signUp`
-// desde el navegador y su plantilla vive en el dashboard
-// (`supabase/email-templates/confirmation.html`). Las invitaciones y la
-// recuperación de clave ya no pasan por ahí.
+// Antes lo mandaba Supabase (Confirm signup) con un enlace: si el Site URL del
+// dashboard quedaba en localhost, el enlace llevaba a localhost, y además
+// pesaba el tope de correos por hora. Ahora el código lo emite
+// `generate_link` sin despachar nada y el sobre sale de acá. Solo trae el
+// código: nada de enlaces que puedan apuntar al dominio equivocado.
+
+export async function enviarCodigoDeConfirmacion(datos: {
+  to: string;
+  codigo: string;
+  nombre?: string | null;
+}): Promise<void> {
+  const saludo = datos.nombre?.trim() ? `Hola, ${escaparHtml(datos.nombre.trim().split(" ")[0])}:` : "Hola:";
+  const codigo = escaparHtml(datos.codigo);
+
+  const html = layout(
+    `
+    ${burbuja("✉️", "#F5F3EF")}
+    <h1 style="margin:0 0 10px;font-size:22px;font-weight:700;letter-spacing:-0.03em;color:#1E1B17;text-align:center;">
+      Confirma tu correo
+    </h1>
+    <p style="margin:0 0 6px;font-size:15px;color:#5A5652;line-height:1.65;text-align:center;">${saludo}</p>
+    <p style="margin:0;font-size:15px;color:#5A5652;line-height:1.65;text-align:center;">
+      Escribe este código en Portex para activar tu cuenta.
+    </p>
+    <div style="margin:28px auto 0;max-width:280px;background:#F5F3EF;border:1px solid #ECEAE5;border-radius:12px;padding:18px 12px;text-align:center;">
+      <span style="font-family:'JetBrains Mono',Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:0.18em;color:#1E1B17;">${codigo}</span>
+    </div>
+    <hr style="border:none;border-top:1px solid #ECEAE5;margin:36px 0 24px;" />
+    <p style="margin:0;font-size:12px;color:#9A9690;line-height:1.6;text-align:center;">
+      El código vale por una hora y sirve una sola vez.<br />
+      Si no creaste una cuenta en Portex, ignora este correo.
+    </p>
+  `,
+    `Tu código de Portex es ${datos.codigo}. Vale por una hora.`
+  );
+
+  const text =
+    "Confirma tu correo\n\n" +
+    `${datos.nombre?.trim() ? `Hola, ${datos.nombre.trim().split(" ")[0]}:` : "Hola:"}\n\n` +
+    `Tu código para activar tu cuenta de Portex es: ${datos.codigo}\n\n` +
+    "Vale por una hora y sirve una sola vez. Si no creaste una cuenta en Portex, ignora este correo." +
+    PIE_TEXTO;
+
+  await enviar({ to: datos.to, subject: `Tu código de Portex: ${datos.codigo}`, html, text });
+}
 
 // ── Aviso de error nuevo (para Teo Labs, no para el condominio) ──────────────
 //

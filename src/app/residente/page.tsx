@@ -12,6 +12,7 @@ import { getParcelsForUnit } from "@/lib/encomiendas";
 import { getActiveNotices } from "@/lib/avisos";
 import { getPerfil } from "@/lib/perfil";
 import ResidenteHome from "@/components/residente/ResidenteHome";
+import InstallApp from "@/components/InstallApp";
 
 export const revalidate = 0;
 
@@ -71,6 +72,10 @@ export default async function ResidentePage() {
 
 
   return (
+    <>
+    {/* El residente llega por la invitación, no por la landing: acá también
+        tiene que enterarse de que Portex se instala como app. */}
+    <InstallApp />
     <ResidenteHome
       staffName={ctx.staffName}
       buildingName={ctx.buildingName}
@@ -106,5 +111,6 @@ export default async function ResidentePage() {
         pickupMethod: p.pickup_method,
       }))}
     />
+    </>
   );
 }

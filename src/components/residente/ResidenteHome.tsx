@@ -93,6 +93,21 @@ const INPUT: CSSProperties = {
   color: "var(--px-ink)",
 };
 
+/**
+ * iPhone en Safari, sin la app instalada. Ahí Apple no deja usar notificaciones
+ * web (no existe `PushManager`) hasta que Portex esté en la pantalla de inicio,
+ * así que el aviso de "Activa los avisos" nunca aparecía y el residente no se
+ * enteraba de que tenía que instalarla.
+ */
+const sinCambios = () => () => {};
+function iphoneSinInstalar(): boolean {
+  const ios = /iPad|iPhone|iPod/.test(window.navigator.userAgent);
+  const instalada =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (window.navigator as { standalone?: boolean }).standalone === true;
+  return ios && !instalada;
+}
+
 function hora(iso: string) {
   return new Date(iso).toLocaleTimeString("es-CL", {
     timeZone: "America/Santiago",
@@ -155,6 +170,7 @@ export default function ResidenteHome({
     getPushPermission,
     () => "desconocido" as const
   );
+  const iphoneSinApp = useSyncExternalStore(sinCambios, iphoneSinInstalar, () => false);
   const [activando, setActivando] = useState(false);
   const [suscrito, setSuscrito]   = useState(false);
 
@@ -408,6 +424,24 @@ export default function ResidenteHome({
                   </button>
                 )}
               </section>
+            )}
+
+            {/* iPhone sin instalar: primero hay que agregarla a inicio. */}
+            {pushState === "no-soportado" && iphoneSinApp && (
+              <div style={{ ...CARD, background: "var(--px-ink)", color: "var(--px-bone)", border: "none" }}>
+                <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 6 }}>
+                  Para recibir avisos en tu iPhone
+                </div>
+                <p style={{ fontSize: 14, margin: "0 0 10px", color: "oklch(0.88 0.01 60)", lineHeight: 1.5 }}>
+                  Apple solo deja que suene el teléfono si Portex está en tu pantalla de inicio. Se hace
+                  una vez:
+                </p>
+                <ol style={{ fontSize: 14, margin: 0, paddingLeft: 20, color: "oklch(0.88 0.01 60)", lineHeight: 1.7 }}>
+                  <li>Toca <strong style={{ color: "var(--px-bone)" }}>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
+                  <li>Elige <strong style={{ color: "var(--px-bone)" }}>Agregar a inicio</strong>.</li>
+                  <li>Abre Portex desde el ícono nuevo y toca <strong style={{ color: "var(--px-bone)" }}>Activar notificaciones</strong>.</li>
+                </ol>
+              </div>
             )}
 
             {/* Notificaciones */}

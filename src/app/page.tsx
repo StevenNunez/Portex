@@ -339,7 +339,7 @@ function MockupConserje() {
               <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.03em", color: INK_DIM }}>
                 Salida
               </span>
-              <span style={{ ...MONO, fontSize: 11 }}>7 PERSONAS ADENTRO</span>
+              <span style={{ ...MONO, fontSize: 11 }}>MARCAR SALIDA</span>
             </div>
           </div>
         </div>
@@ -534,7 +534,7 @@ function Modulos() {
     { title: "Citófono digital", desc: "Aviso al departamento y autorización desde el teléfono." },
     { title: "Padrón de residentes", desc: "Multi-torre, integrantes del hogar, importado de Excel." },
     { title: "Turnos y ficha del personal", desc: "Quién trabaja cuándo y dónde, con su ficha y contacto de emergencia." },
-    { title: "Encomiendas", desc: "El residente la ve en su app y se entrega contra código o QR: queda quién se la llevó." },
+    { title: "Encomiendas", desc: "Al residente le suena el teléfono con su código de retiro; queda quién se la llevó." },
     { title: "Reportes", desc: "Movimiento de los últimos 7, 30 o 90 días, descargable en Excel." },
     { title: "Estacionamientos", desc: "De residente y de visita, con estado ocupado o libre." },
     { title: "Pase con QR", desc: "El residente lo manda a su visita y en portería se escanea o se dicta." },

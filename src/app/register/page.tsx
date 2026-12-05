@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createSupabaseBrowser } from "@/lib/supabase-browser";
+import { pedirCodigoDeRegistro, confirmarRegistro, reenviarCodigoDeRegistro } from "@/app/registro-actions";
 import MarcaPortex from "@/components/MarcaPortex";
 import { mensajeParaPersona } from "@/lib/errores";
 
@@ -28,7 +28,10 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [emailSent, setEmailSent] = useState(false);
+  // Paso 2: ya se mandó el código y la persona tiene que escribirlo.
+  const [esperandoCodigo, setEsperandoCodigo] = useState(false);
+  const [codigo, setCodigo] = useState("");
+  const [aviso, setAviso] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,36 +43,54 @@ export default function RegisterPage() {
     }
 
     setLoading(true);
-
-    const supabase = createSupabaseBrowser();
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: name },
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
-      },
-    });
-
-    if (signUpError) {
-      setError(mensajeParaPersona(signUpError, "registro"));
+    try {
+      const res = await pedirCodigoDeRegistro({ nombre: name, email });
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
+      setEsperandoCodigo(true);
+    } catch (err) {
+      setError(mensajeParaPersona(err, "registro"));
+    } finally {
       setLoading(false);
-      return;
     }
-
-    // If email confirmation is disabled, session is immediate
-    if (data.session) {
-      router.push("/onboarding");
-      router.refresh();
-      return;
-    }
-
-    // Email confirmation required
-    setEmailSent(true);
-    setLoading(false);
   }
 
-  if (emailSent) {
+  async function handleConfirmar(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setAviso(null);
+    setLoading(true);
+    try {
+      const res = await confirmarRegistro({ email, codigo, password });
+      if (!res.ok) {
+        setError(res.error);
+        setLoading(false);
+        return;
+      }
+      router.push("/onboarding");
+      router.refresh();
+    } catch (err) {
+      setError(mensajeParaPersona(err, "registro"));
+      setLoading(false);
+    }
+  }
+
+  async function handleReenviar() {
+    setError(null);
+    setAviso(null);
+    try {
+      const res = await reenviarCodigoDeRegistro({ email });
+      if (!res.ok) setError(res.error);
+      else setAviso("Te mandamos un código nuevo. El anterior ya no sirve.");
+    } catch (err) {
+      setError(mensajeParaPersona(err, "registro"));
+    }
+  }
+
+  if (esperandoCodigo) {
+    const completo = codigo.replace(/\D/g, "").length >= 6;
     return (
       <div
         style={{
@@ -86,40 +107,83 @@ export default function RegisterPage() {
         <div
           style={{
             width: "100%",
-            maxWidth: 380,
+            maxWidth: 400,
             background: "white",
             border: "1px solid var(--px-line)",
             borderRadius: 16,
-            padding: "40px 32px",
-            textAlign: "center",
+            padding: "36px 32px",
           }}
         >
-          <div style={{ fontSize: 36, marginBottom: 20 }}>✉️</div>
-          <h2
-            style={{
-              margin: "0 0 12px",
-              fontSize: 20,
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-            }}
-          >
-            Revisa tu email
-          </h2>
-          <p style={{ fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6, margin: 0 }}>
-            Te enviamos un enlace de confirmación a{" "}
-            <strong style={{ color: "var(--px-ink)" }}>{email}</strong>.
-            Haz clic en el enlace para activar tu cuenta.
+          <h1 style={{ margin: "0 0 8px", fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", color: "var(--px-ink)" }}>
+            Revisa tu correo
+          </h1>
+          <p style={{ margin: "0 0 24px", fontSize: 14, color: "var(--px-mid)", lineHeight: 1.6 }}>
+            Te mandamos un código a <strong style={{ color: "var(--px-ink)" }}>{email}</strong>.
+            Escríbelo acá para activar tu cuenta. Si no lo ves, revisa la carpeta de spam.
           </p>
+
+          {error && (
+            <div role="alert" style={{ background: "oklch(0.96 0.05 28)", border: "1px solid oklch(0.88 0.12 28)", borderRadius: 8, padding: "10px 14px", marginBottom: 16, fontSize: 13, color: "oklch(0.40 0.18 28)" }}>
+              {error}
+            </div>
+          )}
+          {aviso && (
+            <div role="status" style={{ background: "oklch(0.96 0.04 145)", border: "1px solid oklch(0.85 0.08 145)", borderRadius: 8, padding: "10px 14px", marginBottom: 16, fontSize: 13, color: "oklch(0.38 0.12 145)" }}>
+              {aviso}
+            </div>
+          )}
+
+          <form onSubmit={handleConfirmar}>
+            <label style={{ display: "block", marginBottom: 20 }}>
+              <span style={{ display: "block", fontSize: 13, fontWeight: 500, marginBottom: 6, color: "var(--px-ink2)" }}>
+                Código
+              </span>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoFocus
+                maxLength={10}
+                value={codigo}
+                onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))}
+                placeholder="12345678"
+                style={{ ...INPUT_STYLE, fontFamily: "var(--font-jetbrains-mono), monospace", fontSize: 22, letterSpacing: "0.2em", textAlign: "center", padding: "12px 14px" }}
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={loading || !completo}
+              style={{
+                width: "100%",
+                padding: "11px",
+                background: loading || !completo ? "var(--px-line)" : "var(--px-ink)",
+                color: "var(--px-bone)",
+                border: "none",
+                borderRadius: 8,
+                fontSize: 14,
+                fontWeight: 600,
+                fontFamily: "var(--font-inter-tight), Inter, system-ui, sans-serif",
+                letterSpacing: "-0.02em",
+                cursor: loading || !completo ? "not-allowed" : "pointer",
+              }}
+            >
+              {loading ? "Activando…" : "Activar mi cuenta"}
+            </button>
+          </form>
+
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18, fontSize: 13 }}>
+            <button type="button" onClick={handleReenviar} style={{ background: "none", border: "none", padding: 0, color: "var(--px-ink2)", textDecoration: "underline", cursor: "pointer", font: "inherit" }}>
+              Mandar otro código
+            </button>
+            <button
+              type="button"
+              onClick={() => { setEsperandoCodigo(false); setCodigo(""); setError(null); setAviso(null); }}
+              style={{ background: "none", border: "none", padding: 0, color: "var(--px-mid)", cursor: "pointer", font: "inherit" }}
+            >
+              Cambiar correo
+            </button>
+          </div>
         </div>
-        <p style={{ marginTop: 24, fontSize: 14, color: "var(--px-mid)" }}>
-          ¿Ya tienes cuenta?{" "}
-          <Link
-            href="/login"
-            style={{ color: "var(--px-ink)", fontWeight: 500, textDecoration: "none" }}
-          >
-            Inicia sesión
-          </Link>
-        </p>
       </div>
     );
   }
@@ -268,7 +332,7 @@ export default function RegisterPage() {
               cursor: loading ? "not-allowed" : "pointer",
             }}
           >
-            {loading ? "Creando cuenta…" : "Crear cuenta"}
+            {loading ? "Enviando código…" : "Crear cuenta"}
           </button>
         </form>
 
