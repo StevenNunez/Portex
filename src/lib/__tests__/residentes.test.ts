@@ -8,6 +8,7 @@ import {
   normalizarUnidad,
   sinCorreo,
   unidadCanonica,
+  unidadDelPadron,
 } from "@/lib/residentes";
 
 const residente = (over: Partial<ResidentRow>): ResidentRow => ({
@@ -55,6 +56,18 @@ describe("códigos de unidad", () => {
     expect(unidadCanonica("a-0307", padron)).toBe("A · 0307");
     expect(unidadCanonica("a-307", padron)).toBeNull();
     expect(unidadCanonica("  ", padron)).toBeNull();
+  });
+
+  it("al ligar un estacionamiento perdona los ceros si no hay ambigüedad", () => {
+    const padron = ["A · 0307", "B · 0802", "C · 010", "C · 10"];
+    expect(unidadDelPadron("B · 802", padron)).toBe("B · 0802");
+    expect(unidadDelPadron("b-0802", padron)).toBe("B · 0802");
+    expect(unidadDelPadron("A 307", padron)).toBe("A · 0307");
+    // "C 10" existe tal cual: se usa ese, no el 010.
+    expect(unidadDelPadron("C-10", padron)).toBe("C · 10");
+    // "C 0010" podría ser cualquiera de los dos: no se adivina.
+    expect(unidadDelPadron("C 0010", padron)).toBeNull();
+    expect(unidadDelPadron("Z 999", padron)).toBeNull();
   });
 
   it("lee el formato que ya usa el edificio", () => {

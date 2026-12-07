@@ -78,6 +78,25 @@ export function unidadCanonica(escrita: string, delPadron: string[]): string | n
   return delPadron.find((u) => normalizarUnidad(u) === objetivo) ?? null;
 }
 
+/**
+ * Como `unidadCanonica`, pero perdona los ceros a la izquierda cuando no hay
+ * dónde equivocarse: "B 802" es "B · 0802" si en el padrón no existe además
+ * un "B · 802". Es para lo que teclea el administrador al ligar algo a un
+ * departamento (un estacionamiento): ahí el padrón ya existe y un código que
+ * no calza deja el dato colgando — el residente no ve su estacionamiento y
+ * los avisos del préstamo no le llegan a nadie. Si hay dos posibles, no se
+ * adivina.
+ */
+export function unidadDelPadron(escrita: string, delPadron: string[]): string | null {
+  const exacta = unidadCanonica(escrita, delPadron);
+  if (exacta) return exacta;
+  const sinCeros = (u: string) => normalizarUnidad(u).replace(/(^|[A-Z])0+(?=\d)/g, "$1");
+  const objetivo = sinCeros(escrita);
+  if (!objetivo) return null;
+  const candidatas = [...new Set(delPadron.filter((u) => sinCeros(u) === objetivo))];
+  return candidatas.length === 1 ? candidatas[0] : null;
+}
+
 
 /**
  * Cómo escribe **este** edificio sus códigos de unidad.

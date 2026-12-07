@@ -310,6 +310,14 @@ img, svg, video, canvas {
   gap: var(--gap, 12px);
 }
 
+/* Una columna `1fr` no se achica por debajo de su contenido: un gráfico de
+   ancho fijo empujaba su tarjeta —y la del lado— fuera de la pantalla del
+   teléfono. Con esto cada celda se ajusta a la columna y lo de adentro se
+   acomoda o recorta dentro de ella. */
+.px-grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 860px) {
   .px-grid {
     grid-template-columns: var(--cols-tablet, var(--cols-movil, 1fr));

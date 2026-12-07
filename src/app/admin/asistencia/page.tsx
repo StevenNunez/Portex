@@ -5,6 +5,7 @@ import { getUserContext } from "@/lib/user-context";
 import { daysAgoInChile } from "@/lib/fecha";
 import { formatRut } from "@/lib/rut";
 import {
+  JORNADA_MAXIMA_HORAS,
   formatoDuracion,
   getAttendanceSince,
   getPresentStaff,
@@ -21,6 +22,11 @@ const PERIODOS = [
   { dias: 30, label: "30 días" },
   { dias: 90, label: "90 días" },
 ] as const;
+
+/** "18 ago" para una marca que no es de hoy. */
+function diaCorto(iso: string) {
+  return new Date(iso).toLocaleDateString("es-CL", { timeZone: "America/Santiago", day: "numeric", month: "short" });
+}
 
 function hora(iso: string) {
   return new Date(iso).toLocaleTimeString("es-CL", { timeZone: "America/Santiago",
@@ -68,7 +74,7 @@ export default async function AsistenciaPage({
         <div className="px-head-fila">
           <div>
             <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", letterSpacing: "0.08em" }}>
-              ASISTENCIA · {presentes.length} EN TURNO · {jornadas.length} JORNADAS · {atrasos} CON ATRASO
+              ASISTENCIA · {presentes.filter((p) => p.minutosDentro <= JORNADA_MAXIMA_HORAS * 60).length} EN TURNO · {jornadas.length} JORNADAS · {atrasos} CON ATRASO
             </div>
             <h1 style={{ margin: "4px 0 0", fontWeight: 600, letterSpacing: "-0.025em" }}>
               Asistencia del personal
@@ -134,23 +140,35 @@ export default async function AsistenciaPage({
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               {presentes.map((p) => {
                 const minutos = p.minutosDentro;
+                // Más de 16 horas no es alguien trabajando: es una salida que
+                // nadie marcó. Antes se mostraba igual que un turno normal
+                // ("desde 17:01 · 2653h"), sin la fecha, como si estuviera ahí.
+                const olvidada = minutos > JORNADA_MAXIMA_HORAS * 60;
+                const dias = Math.floor(minutos / 1440);
                 return (
                   <div
                     key={p.id}
                     style={{
                       display: "flex", alignItems: "center", gap: 12,
                       padding: "12px 14px", borderRadius: 10, minWidth: 300,
-                      background: "var(--px-paper)", border: "1px solid var(--px-line2)",
+                      background: olvidada ? "oklch(0.97 0.04 75)" : "var(--px-paper)",
+                      border: `1px solid ${olvidada ? "oklch(0.86 0.09 75)" : "var(--px-line2)"}`,
                     }}
                   >
-                    <div style={{ width: 34, height: 34, borderRadius: 16, background: "var(--px-ok)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
+                    <div style={{ width: 34, height: 34, borderRadius: 16, background: olvidada ? "oklch(0.62 0.13 65)" : "var(--px-ok)", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
                       {initials(p.staff.name)}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 14, fontWeight: 500 }}>{p.staff.name}</div>
                       <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
-                        {p.staff.role.toUpperCase()} · DESDE {hora(p.checked_in_at)} · {formatoDuracion(minutos)}
+                        {p.staff.role.toUpperCase()} · DESDE {olvidada ? `${diaCorto(p.checked_in_at).toUpperCase()} ` : ""}{hora(p.checked_in_at)}
+                        {olvidada ? "" : ` · ${formatoDuracion(minutos)}`}
                       </div>
+                      {olvidada && (
+                        <div style={{ fontSize: 12, color: "oklch(0.45 0.12 60)", marginTop: 3 }}>
+                          Sin salida marcada hace {dias >= 1 ? `${dias} ${dias === 1 ? "día" : "días"}` : formatoDuracion(minutos)}. Ciérrala con la hora en que se fue.
+                        </div>
+                      )}
                     </div>
                     <CloseAttendanceButton
                       attendanceId={p.id}

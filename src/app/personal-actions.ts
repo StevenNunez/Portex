@@ -8,7 +8,13 @@
 import { revalidatePath } from "next/cache";
 import { invitarPorCorreo } from "@/lib/invitacion-correo";
 import { startOfTodayUtc, todayInChile } from "@/lib/fecha";
-import { abrirJornada, cerrarJornada, findStaffByName, getOpenAttendance } from "@/lib/asistencia";
+import {
+  JORNADA_MAXIMA_HORAS,
+  abrirJornada,
+  cerrarJornada,
+  findStaffByName,
+  getOpenAttendance,
+} from "@/lib/asistencia";
 import { createServerClient as createServiceClient } from "@/lib/supabase-server";
 import { fallo } from "@/lib/errores-servidor";
 import { getSessionUser } from "@/lib/sesion";
@@ -295,7 +301,14 @@ export async function registerConserjeArrival(): Promise<{ ok: boolean; alreadyR
   // nuevo.
   if (staff) {
     const abierta = await getOpenAttendance(staff.id);
-    if (abierta) return { ok: true, alreadyRegistered: true };
+    // Una jornada de más de 16 horas es una salida que nadie marcó. Antes
+    // también contaba como "ya está en turno": el conserje que se olvidó de
+    // marcar en agosto seguía "en el edificio" en diciembre, y ninguna de sus
+    // jornadas siguientes se registraba. Ahora se sigue de largo y
+    // `abrirJornada` cierra la olvidada (con la nota a la vista del
+    // administrador) y abre la de hoy.
+    const horas = abierta ? (Date.now() - new Date(abierta.checked_in_at).getTime()) / 3_600_000 : 0;
+    if (abierta && horas < JORNADA_MAXIMA_HORAS) return { ok: true, alreadyRegistered: true };
   } else {
     // Conserje sin ficha en `staff`: no hay jornada donde mirar, así que la
     // bitácora del día es lo único que evita registrar su llegada en cada

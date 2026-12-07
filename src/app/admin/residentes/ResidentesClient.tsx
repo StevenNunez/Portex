@@ -462,10 +462,14 @@ export default function ResidentesClient({
                       {tipo.toUpperCase()}
                     </span>
                   ) : otrosTags.length > 0 ? (
-                    <span style={{
+                    <span title={otrosTags.join(", ")} style={{
                       fontFamily: "var(--font-jetbrains-mono)", fontSize: 11,
                       padding: "2px 7px", borderRadius: 4,
                       color: "var(--px-mid)", background: "var(--px-line2)",
+                      // Una etiqueta larga ("estacionamiento 18") se partía en
+                      // dos líneas y descuadraba la fila.
+                      display: "inline-block", maxWidth: "100%", whiteSpace: "nowrap",
+                      overflow: "hidden", textOverflow: "ellipsis", verticalAlign: "middle",
                     }}>
                       {otrosTags[0]}
                     </span>

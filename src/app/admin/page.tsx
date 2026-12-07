@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { redirect } from "next/navigation";
 import { getDashboardStats, getHourlyActivity, getTodayShifts, getRecentActivity } from "@/lib/db";
 import { getUserContext } from "@/lib/user-context";
+import { JORNADA_MAXIMA_HORAS, getPresentStaff } from "@/lib/asistencia";
 import { displayContext } from "@/lib/format";
 import { IconArrowIn, IconArrowOut, IconParcel, IconCar } from "@/components/icons";
 import type { ActivityRow } from "@/lib/db";
@@ -14,6 +15,45 @@ function fmt(n: number) { return n.toLocaleString("es-CL"); }
 
 function initials(name: string) {
   return name.split(" ").slice(0, 2).map((p) => p[0]).join("").toUpperCase();
+}
+
+function horaChile(iso: string) {
+  return new Date(iso).toLocaleTimeString("es-CL", {
+    timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hour12: false,
+  });
+}
+
+/** Una persona del equipo en la tarjeta del resumen. */
+function FilaPersonal({ nombre, detalle, adentro = false }: { nombre: string; detalle: string; adentro?: boolean }) {
+  return (
+    <div style={{
+      display: "flex", alignItems: "center", gap: 10,
+      padding: "8px 10px", borderRadius: 8,
+      background: adentro ? "oklch(0.97 0.03 145)" : "var(--px-paper)",
+      border: `1px solid ${adentro ? "oklch(0.88 0.07 145)" : "var(--px-line2)"}`,
+    }}>
+      <div style={{
+        width: 30, height: 30, borderRadius: 16,
+        background: adentro ? "oklch(0.90 0.07 145)" : "var(--px-line)",
+        color: adentro ? "oklch(0.35 0.12 145)" : "var(--px-ink2)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontSize: 11, fontWeight: 700, flexShrink: 0,
+      }}>
+        {initials(nombre)}
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          {nombre}
+        </div>
+        <div style={{ fontSize: 12, color: "var(--px-mid)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          {detalle.charAt(0).toUpperCase() + detalle.slice(1)}
+        </div>
+      </div>
+      {adentro && (
+        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--px-ok)", flexShrink: 0 }} />
+      )}
+    </div>
+  );
 }
 
 function dirColor(type: string) {
@@ -48,14 +88,29 @@ export default async function AdminPage() {
     .toLocaleDateString("es-CL", { timeZone: "America/Santiago", weekday: "long", day: "numeric", month: "long" })
     .replace(/^./, (c) => c.toUpperCase());
 
-  const [stats, hourly, shifts, activity] = await Promise.all([
+  const [stats, hourly, shifts, activity, presentesTodos] = await Promise.all([
     getDashboardStats(buildingId),
     getHourlyActivity(buildingId),
     getTodayShifts(buildingId),
     getRecentActivity(8, buildingId),
+    getPresentStaff(buildingId),
   ]);
 
   const maxHourly = Math.max(...hourly.map((h) => Math.max(h.ingresos, h.salidas)), 1);
+  // Antes se preguntaba `maxHourly === 1`: con un solo ingreso en el día —o
+  // uno por barra, que es lo normal a primera hora— el gráfico decía "sin
+  // movimientos" al lado de un "1 ingreso hoy".
+  const hayMovimientos = hourly.some((h) => h.ingresos + h.salidas > 0);
+
+  // Quién está adentro de verdad: las jornadas abiertas, lo mismo que ve la
+  // portería. Antes esta tarjeta solo miraba los turnos programados y decía
+  // "sin turnos activos" con el conserje trabajando en la portería. Una
+  // jornada de más de 16 horas es una salida sin marcar: no cuenta como
+  // presente, se avisa aparte.
+  const presentes = presentesTodos.filter((p) => p.minutosDentro <= JORNADA_MAXIMA_HORAS * 60);
+  const sinSalida = presentesTodos.length - presentes.length;
+  const enEdificio = new Set(presentes.map((p) => p.staff.name));
+  const turnosPendientes = shifts.filter((s) => !enEdificio.has(s.staff.name) && s.status !== "completado");
 
   const kpis = [
     {
@@ -96,8 +151,6 @@ export default async function AdminPage() {
       href: "/admin/reportes",
     },
   ];
-
-  const activeShifts = shifts.filter((s) => s.status === "activo").length;
 
   return (
     <>
@@ -159,7 +212,7 @@ export default async function AdminPage() {
             background: "white", border: "1px solid var(--px-line)", borderRadius: 12,
             padding: "16px 20px", display: "flex", flexDirection: "column",
           }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 600 }}>Flujo de personas</div>
                 <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
@@ -178,24 +231,29 @@ export default async function AdminPage() {
               </div>
             </div>
 
-            {maxHourly === 1 ? (
+            {!hayMovimientos ? (
               <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <span style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
                   Sin movimientos registrados hoy
                 </span>
               </div>
             ) : (
-              <div style={{ flex: 1, marginTop: 14, display: "flex", alignItems: "flex-end", gap: 6 }}>
+              // Alto mínimo: en el teléfono la tarjeta va sola y no hereda
+              // el alto de la fila, y las barras —que se miden en %— quedaban
+              // en una raya.
+              <div style={{ flex: 1, minHeight: 150, marginTop: 14, display: "flex", alignItems: "flex-end", gap: 6 }}>
                 {hourly.map((h) => (
                   <div key={h.hour} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, height: "100%", justifyContent: "flex-end" }}>
-                    <div style={{ display: "flex", alignItems: "flex-end", gap: 3, height: "85%" }}>
+                    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 3, height: "85%", width: "100%" }}>
+                      {/* Barras que se angostan en el teléfono: con 13px fijos,
+                          doce horas no cabían en 320px y el gráfico se salía. */}
                       <div style={{
-                        width: 13,
+                        flex: 1, maxWidth: 13,
                         height: h.ingresos > 0 ? `${(h.ingresos / maxHourly) * 100}%` : "2px",
                         background: "var(--px-ok)", borderRadius: "3px 3px 0 0", minHeight: 2,
                       }} />
                       <div style={{
-                        width: 13,
+                        flex: 1, maxWidth: 13,
                         height: h.salidas > 0 ? `${(h.salidas / maxHourly) * 100}%` : "2px",
                         background: "var(--px-alert)", borderRadius: "3px 3px 0 0", opacity: 0.85, minHeight: 2,
                       }} />
@@ -209,24 +267,25 @@ export default async function AdminPage() {
             )}
           </div>
 
-          {/* Shifts */}
+          {/* Personal: quién está adentro y quién viene */}
           <div style={{
             background: "white", border: "1px solid var(--px-line)", borderRadius: 12,
             padding: "16px 20px", display: "flex", flexDirection: "column",
           }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
               <div>
-                <div style={{ fontSize: 14, fontWeight: 600 }}>Personal en turno</div>
+                <div style={{ fontSize: 14, fontWeight: 600 }}>Personal en el edificio</div>
                 <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
-                  {activeShifts > 0 ? `${activeShifts} activos` : "sin turnos activos"}
+                  {presentes.length > 0 ? `${presentes.length} ADENTRO AHORA` : "NADIE ADENTRO AHORA"}
+                  {turnosPendientes.length > 0 ? ` · ${turnosPendientes.length} POR LLEGAR` : ""}
                 </div>
               </div>
-              <a href="/admin/turnos" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", textDecoration: "none" }}>
-                Ver todos →
+              <a href="/admin/asistencia" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", textDecoration: "none" }}>
+                Asistencia →
               </a>
             </div>
 
-            {shifts.length === 0 ? (
+            {presentes.length === 0 && turnosPendientes.length === 0 ? (
               <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <div style={{ textAlign: "center" }}>
                   <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)", marginBottom: 8 }}>
@@ -243,40 +302,32 @@ export default async function AdminPage() {
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8, overflowY: "auto" }}>
-                {shifts.slice(0, 5).map((s) => (
-                  <div key={s.id} style={{
-                    display: "flex", alignItems: "center", gap: 10,
-                    padding: "8px 10px", borderRadius: 8,
-                    background: s.status === "activo" ? "oklch(0.97 0.03 145)" : "var(--px-paper)",
-                    border: `1px solid ${s.status === "activo" ? "oklch(0.88 0.07 145)" : "var(--px-line2)"}`,
-                  }}>
-                    <div style={{
-                      width: 30, height: 30, borderRadius: 16,
-                      background: s.status === "activo" ? "oklch(0.90 0.07 145)" : "var(--px-line)",
-                      color: s.status === "activo" ? "oklch(0.35 0.12 145)" : "var(--px-ink2)",
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      fontSize: 11, fontWeight: 700, flexShrink: 0,
-                    }}>
-                      {initials(s.staff.name)}
-                    </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                        {s.staff.name}
-                      </div>
-                      <div style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 11, color: "var(--px-mid)" }}>
-                        {s.start_time.slice(0, 5)} – {s.end_time.slice(0, 5)}
-                        {s.location && ` · ${s.location}`}
-                      </div>
-                    </div>
-                    {s.status === "activo" && (
-                      <span style={{
-                        width: 7, height: 7, borderRadius: "50%",
-                        background: "var(--px-ok)", flexShrink: 0,
-                      }} />
-                    )}
-                  </div>
+                {presentes.slice(0, 5).map((p) => (
+                  <FilaPersonal
+                    key={p.id}
+                    nombre={p.staff.name}
+                    detalle={`${p.staff.role} · adentro desde ${horaChile(p.checked_in_at)}`}
+                    adentro
+                  />
+                ))}
+                {turnosPendientes.slice(0, Math.max(0, 5 - presentes.length)).map((s) => (
+                  <FilaPersonal
+                    key={s.id}
+                    nombre={s.staff.name}
+                    detalle={`Turno ${s.start_time.slice(0, 5)} – ${s.end_time.slice(0, 5)}${s.location ? ` · ${s.location}` : ""}`}
+                  />
                 ))}
               </div>
+            )}
+
+            {sinSalida > 0 && (
+              <a href="/admin/asistencia" style={{
+                marginTop: 10, fontSize: 12, color: "oklch(0.45 0.12 60)", textDecoration: "none",
+                background: "oklch(0.97 0.04 75)", border: "1px solid oklch(0.86 0.09 75)",
+                borderRadius: 8, padding: "7px 10px",
+              }}>
+                {sinSalida === 1 ? "1 jornada quedó sin salida marcada" : `${sinSalida} jornadas quedaron sin salida marcada`} · revisar →
+              </a>
             )}
           </div>
         </div>

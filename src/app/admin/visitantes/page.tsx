@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { redirect } from "next/navigation";
 import { getUserContext } from "@/lib/user-context";
 import { getFrequentVisitors } from "@/lib/db";
+import { formatRut } from "@/lib/rut";
 import AddVisitanteButton from "@/components/admin/AddVisitanteButton";
 
 export const revalidate = 0;
@@ -50,7 +51,7 @@ export default async function VisitantesPage() {
           >
             <span data-l="NOMBRE" style={{ fontWeight: 500 }}>{r.name}</span>
             <span data-l="RUT" style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: 12, color: "var(--px-ink2)" }}>
-              {r.rut ?? "—"}
+              {r.rut ? formatRut(r.rut) : "—"}
             </span>
             <span data-l="MOTIVO" style={{ color: "var(--px-mid)", fontSize: 13 }}>{r.reason ?? "—"}</span>
             <span data-l="UNIDAD" style={{ fontFamily: "var(--font-jetbrains-mono)", fontWeight: 500, fontSize: 12 }}>

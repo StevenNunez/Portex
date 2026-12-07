@@ -7,6 +7,7 @@
 
 import { revalidatePath } from "next/cache";
 import { normalizeRut } from "@/lib/rut";
+import { unidadDelPadron } from "@/lib/residentes";
 import { releaseSession } from "@/lib/parking";
 import { createServerClient as createServiceClient } from "@/lib/supabase-server";
 import type { ParkingKind } from "@/lib/database.types";
@@ -72,12 +73,28 @@ export async function addParkingSpot(input: {
   // Sin `toUpperCase`: el estacionamiento se liga al departamento comparando
   // el código tal cual ("Chañar 987 · 0012"). En mayúsculas no calzaba con el
   // padrón y el residente se quedaba sin ver su estacionamiento.
-  const unitCode = input.kind === "residente" ? input.unitCode?.trim() : null;
-  if (input.kind === "residente" && !unitCode) {
+  const escrita = input.kind === "residente" ? input.unitCode?.trim() : null;
+  if (input.kind === "residente" && !escrita) {
     return { ok: false, error: "Un estacionamiento de residente necesita su departamento" };
   }
 
   const db = createServiceClient();
+
+  // El departamento se busca en el padrón y se guarda como está escrito ahí.
+  // Antes quedaba el texto tal cual: "B · 802" contra el "B · 0802" del
+  // residente, y ese estacionamiento no le aparecía a nadie.
+  let unitCode: string | null = null;
+  if (escrita) {
+    const { data: padron } = await db
+      .from("residents")
+      .select("unit_code")
+      .eq("building_id", ctx.buildingId);
+    unitCode = unidadDelPadron(escrita, (padron ?? []).map((r) => r.unit_code));
+    if (!unitCode) {
+      return { ok: false, error: `No encontramos el departamento "${escrita}" en el padrón. Escríbelo como aparece en Residentes.` };
+    }
+  }
+
   const { error } = await db.from("parking_spots").insert({
     building_id: ctx.buildingId,
     code,
