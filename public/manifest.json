@@ -1,6 +1,8 @@
 {
   "name": "Portex · Mi edificio",
   "short_name": "Portex",
+  "lang": "es-CL",
+  "dir": "ltr",
   "description": "Autoriza quién sube a tu departamento, antes o en el momento.",
   "start_url": "/residente",
   "scope": "/",

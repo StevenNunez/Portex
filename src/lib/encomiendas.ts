@@ -88,12 +88,22 @@ export async function getParcels(buildingId: string, limit = 200): Promise<Parce
   }));
 }
 
+/**
+ * Una encomienda del departamento, con si se retiró hace poco: esas se
+ * siguen mostrando en Inicio para que el residente vea el "ya la
+ * retiraron" sin ir a buscarlo al historial.
+ */
+export type ParcelDelDepto = ParcelRow & { retiradaReciente: boolean };
+
+/** Lo que cuenta como "hace poco" para una encomienda retirada. */
+const RETIRO_RECIENTE_MS = 24 * 3_600_000;
+
 /** Las de un departamento: es lo que ve el residente en su teléfono. */
 export async function getParcelsForUnit(
   buildingId: string,
   unitCode: string,
-  limit = 20
-): Promise<ParcelRow[]> {
+  limit = 30
+): Promise<ParcelDelDepto[]> {
   const { data, error } = await db()
     .from("parcels")
     .select(SELECT_ROW)
@@ -103,7 +113,14 @@ export async function getParcelsForUnit(
     .limit(limit);
 
   if (error) throw error;
-  return (data ?? []) as ParcelRow[];
+  const ahora = Date.now();
+  return ((data ?? []) as ParcelRow[]).map((p) => ({
+    ...p,
+    retiradaReciente:
+      p.status === "retirada" &&
+      !!p.picked_up_at &&
+      ahora - new Date(p.picked_up_at).getTime() < RETIRO_RECIENTE_MS,
+  }));
 }
 
 /** El paquete detrás de un QR escaneado o de un código dictado. */

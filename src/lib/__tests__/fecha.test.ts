@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   daysAgoInChile,
+  endOfTodayUtc,
   hourInChile,
   minutesFromTime,
   minutesOfDayInChile,
@@ -48,5 +49,18 @@ describe("fecha en Chile", () => {
     const ahora = new Date("2026-11-27T01:30:00Z");
     expect(daysAgoInChile(0, ahora)).toBe("2026-11-26");
     expect(daysAgoInChile(30, ahora)).toBe("2026-10-27");
+  });
+
+  it("un pase 'para hoy' vence a las 23:59 de Chile, no de UTC", () => {
+    // 10:00 del 05-dic en Chile (UTC−3): vence 23:59:59.999 de Chile = 02:59 UTC del 06.
+    expect(endOfTodayUtc(new Date("2026-12-05T13:00:00Z")).toISOString()).toBe("2026-12-06T02:59:59.999Z");
+    // 22:30 del 05-dic en Chile = 01:30 del 06 en UTC: sigue siendo el día 05.
+    expect(endOfTodayUtc(new Date("2026-12-06T01:30:00Z")).toISOString()).toBe("2026-12-06T02:59:59.999Z");
+    // En invierno (UTC−4).
+    expect(endOfTodayUtc(new Date("2026-07-15T15:00:00Z")).toISOString()).toBe("2026-07-16T03:59:59.999Z");
+  });
+
+  it("el último día del mes pasa bien al siguiente", () => {
+    expect(endOfTodayUtc(new Date("2026-12-31T15:00:00Z")).toISOString()).toBe("2027-01-01T02:59:59.999Z");
   });
 });

@@ -257,7 +257,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
               />
             </div>
             <div>
-              <div style={{ ...MONO, marginBottom: 6 }}>EN ESTE DEPARTAMENTO</div>
+              <div style={{ ...MONO, marginBottom: 6 }}>¿DUEÑO O ARRIENDO?</div>
               <div style={{ display: "flex", gap: 6 }}>
                 {TENENCIAS.map((t) => {
                   const activo = datos.tenancy === t.valor;
@@ -291,7 +291,7 @@ export default function PerfilDepto({ perfil }: { perfil: PerfilVisible }) {
             <Dato etiqueta="TELÉFONO" valor={datos.contact || "—"} />
             <Dato etiqueta="RUT" valor={datos.rut || "—"} mono />
             <Dato
-              etiqueta="EN ESTE DEPARTAMENTO"
+              etiqueta="¿DUEÑO O ARRIENDO?"
               valor={TENENCIAS.find((t) => t.valor === datos.tenancy)?.label ?? "Sin indicar"}
             />
           </div>

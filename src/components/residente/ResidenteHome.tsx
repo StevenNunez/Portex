@@ -19,7 +19,7 @@ import AvisosDelEdificio, { type AvisoVisible } from "./AvisosDelEdificio";
 import PerfilDepto, { type PerfilVisible } from "./PerfilDepto";
 import TabsResidente, { type Tab } from "./TabsResidente";
 import type { MySpot, ResidentVehicle } from "@/lib/parking-types";
-import { activarPush, getPushPermission, subscribePushPermission } from "@/lib/push-navegador";
+import { activarPush, cerrarAvisos, escucharPush, getPushPermission, subscribePushPermission } from "@/lib/push-navegador";
 import { sonarTimbre, type Timbre } from "@/lib/timbre";
 import { limpiarBadge, marcarBadge } from "@/lib/badge";
 
@@ -65,6 +65,9 @@ interface Props {
   vapidPublicKey: string;
   parkingSpots: MySpot[];
   vehicles: ResidentVehicle[];
+  /** Hoy y ayer en Santiago ("2026-12-07"), resueltos en el servidor. */
+  hoy: string;
+  ayer: string;
 }
 
 const MONO: CSSProperties = {
@@ -125,6 +128,38 @@ function fecha(iso: string) {
   });
 }
 
+/** El día calendario en Santiago, para agrupar: "2026-12-07". */
+function diaDe(iso: string) {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
+}
+
+/** "Hoy", "Ayer" o "18 ago": el título de cada día del historial. */
+function tituloDia(dia: string, hoy: string, ayer: string) {
+  if (dia === hoy) return "Hoy";
+  if (dia === ayer) return "Ayer";
+  // Mediodía UTC: el mismo día en cualquier zona de Chile.
+  return fecha(`${dia}T12:00:00Z`);
+}
+
+/**
+ * Lo que vale la pena leer del contexto de un movimiento. La portería anota
+ * "Visita", "Salida" o "Encomienda" para clasificar, pero eso ya lo dice el
+ * verbo de la derecha: repetido solo ensucia. Queda lo que agrega algo
+ * ("Instalación de internet", "Caja mediana", "Residente").
+ */
+const CONTEXTO_OBVIO = new Set(["visita", "salida", "sale", "encomienda", "proveedor", "delivery", "entrega"]);
+function detalleUtil(context: string | null) {
+  if (!context) return "";
+  return context
+    .split(" · ")
+    .map((p) => p.trim())
+    .filter((p) => p && !CONTEXTO_OBVIO.has(p.toLowerCase()))
+    .join(" · ");
+}
+
+/** Cuántos movimientos se ven antes de "Ver más". */
+const LLEGADAS_A_LA_VISTA = 10;
+
 /** Cómo se lee cada movimiento de la bitácora desde el departamento. */
 const MOVIMIENTO: Record<string, { verbo: string; color: string }> = {
   in:       { verbo: "entró",             color: "var(--px-ok)" },
@@ -135,6 +170,68 @@ const MOVIMIENTO: Record<string, { verbo: string; color: string }> = {
   vehicle:  { verbo: "entró en auto",     color: "var(--px-ink2)" },
 };
 
+/**
+ * El retiro de una encomienda se anota en la bitácora como una salida, pero
+ * para el departamento no es "salió Ana": es "Ana retiró tu encomienda".
+ * Antes se leía como una visita yéndose, en rojo.
+ */
+function esRetiro(l: LlegadaRow) {
+  return l.type === "out" && (l.context ?? "").startsWith("Encomienda retirada");
+}
+
+function movimiento(l: LlegadaRow) {
+  if (esRetiro(l)) return { verbo: "retiró encomienda", color: "var(--px-ok)" };
+  return MOVIMIENTO[l.type] ?? { verbo: "pasó", color: "var(--px-mid)" };
+}
+
+/** Un aviso dentro de la app: lo que cambió mientras la tenías abierta. */
+interface AvisoEnVivo {
+  id: string;
+  tipo: "retirada" | "llego-encomienda" | "llego-visita";
+  titulo: string;
+  detalle: string;
+}
+
+/**
+ * Qué cambió entre lo que se veía y lo que trajo el servidor. Solo cuenta lo
+ * nuevo: la primera carga no avisa nada, porque eso ya está en pantalla.
+ */
+function cambiosEncomiendas(antes: EncomiendaMia[], ahora: EncomiendaMia[]): AvisoEnVivo[] {
+  const previo = new Map(antes.map((e) => [e.id, e.status]));
+  const avisos: AvisoEnVivo[] = [];
+  for (const e of ahora) {
+    const estabaComo = previo.get(e.id);
+    if (estabaComo === "pendiente" && e.status === "retirada") {
+      avisos.push({
+        id: `ret-${e.id}`,
+        tipo: "retirada",
+        titulo: "Encomienda retirada",
+        detalle: `${e.courier ?? "Tu encomienda"}${e.pickedUpBy ? ` · la retiró ${e.pickedUpBy}` : ""}`,
+      });
+    } else if (estabaComo === undefined && e.status === "pendiente") {
+      avisos.push({
+        id: `nueva-${e.id}`,
+        tipo: "llego-encomienda",
+        titulo: "Llegó una encomienda",
+        detalle: `${e.courier ?? "Portería"} · te espera en conserjería`,
+      });
+    }
+  }
+  return avisos;
+}
+
+function cambiosLlegadas(antes: LlegadaRow[], ahora: LlegadaRow[]): AvisoEnVivo[] {
+  const vistas = new Set(antes.map((l) => l.id));
+  return ahora
+    .filter((l) => !vistas.has(l.id) && (l.type === "in" || l.type === "vehicle" || l.type === "provider"))
+    .map((l) => ({
+      id: `in-${l.id}`,
+      tipo: "llego-visita" as const,
+      titulo: `Llegó ${l.who}`,
+      detalle: `Entró por portería a las ${hora(l.recordedAt)}`,
+    }));
+}
+
 const ESTADO_LABEL: Record<string, { label: string; color: string }> = {
   aprobada:      { label: "Autorizada",     color: "var(--px-ok)" },
   rechazada:     { label: "Rechazada",      color: "var(--px-alert)" },
@@ -142,18 +239,26 @@ const ESTADO_LABEL: Record<string, { label: string; color: string }> = {
   sin_respuesta: { label: "Sin respuesta",  color: "var(--px-mid)" },
 };
 
+// Constantes y no `= []` en la firma: un arreglo nuevo en cada render haría
+// creer que el servidor mandó datos nuevos, y la comparación de abajo no
+// pararía nunca.
+const SIN_LLEGADAS: LlegadaRow[] = [];
+const SIN_ENCOMIENDAS: EncomiendaMia[] = [];
+
 export default function ResidenteHome({
   staffName,
   buildingName,
   units,
   initialPending,
   recent,
-  llegadas = [],
+  llegadas = SIN_LLEGADAS,
   passes: initialPasses,
-  encomiendas = [],
+  encomiendas = SIN_ENCOMIENDAS,
   avisos = [],
   perfil = null,
   vapidPublicKey,
+  hoy,
+  ayer,
   parkingSpots,
   vehicles,
 }: Props) {
@@ -161,6 +266,53 @@ export default function ResidenteHome({
   const [tab, setTab] = useState<Tab>("inicio");
   const [pending, setPending] = useState(initialPending);
   const [responding, setResponding] = useState<string | null>(null);
+
+  // ── Lo que cambió mientras la app estaba abierta ──────────────────
+  // Cuando el servidor manda datos nuevos (ver "En vivo" más abajo), se
+  // comparan con los que había y lo nuevo sale como aviso arriba: "Encomienda
+  // retirada", "Llegó Juan". Se hace durante el render, comparando con la
+  // versión anterior guardada en estado, y no en un efecto.
+  const [encomiendasVistas, setEncomiendasVistas] = useState(encomiendas);
+  const [llegadasVistas, setLlegadasVistas] = useState(llegadas);
+  const [avisosEnVivo, setAvisosEnVivo] = useState<AvisoEnVivo[]>([]);
+  const [verTodasLlegadas, setVerTodasLlegadas] = useState(false);
+
+  if (encomiendasVistas !== encomiendas || llegadasVistas !== llegadas) {
+    const nuevos = [
+      ...cambiosEncomiendas(encomiendasVistas, encomiendas),
+      ...cambiosLlegadas(llegadasVistas, llegadas),
+    ];
+    setEncomiendasVistas(encomiendas);
+    setLlegadasVistas(llegadas);
+    if (nuevos.length > 0) {
+      setAvisosEnVivo((prev) => {
+        const ya = new Set(prev.map((a) => a.id));
+        return [...nuevos.filter((a) => !ya.has(a.id)), ...prev].slice(0, 3);
+      });
+    }
+  }
+
+  // Un toque de vibración cuando aparece uno nuevo (no cuando se va), y se
+  // van solos a los 8 segundos, el más viejo primero.
+  const ultimoAviso = useRef<string | null>(null);
+  useEffect(() => {
+    const primero = avisosEnVivo[0]?.id ?? null;
+    if (primero && primero !== ultimoAviso.current && navigator.vibrate) navigator.vibrate(120);
+    ultimoAviso.current = primero;
+    if (avisosEnVivo.length === 0) return;
+    const id = setTimeout(() => setAvisosEnVivo((prev) => prev.slice(0, -1)), 8000);
+    return () => clearTimeout(id);
+  }, [avisosEnVivo]);
+
+  // Las listas que el residente también modifica (visitas esperando, pases)
+  // viven en estado para responder al toque, pero cuando el servidor trae
+  // una versión nueva, manda la del servidor: un pase que la visita ya usó
+  // tiene que desaparecer sin recargar.
+  const [pendingDelServidor, setPendingDelServidor] = useState(initialPending);
+  if (pendingDelServidor !== initialPending) {
+    setPendingDelServidor(initialPending);
+    setPending(initialPending);
+  }
 
   // El permiso de notificaciones no es estado de la app: vive en el navegador
   // y el residente lo puede cambiar desde la configuración de Chrome sin pasar
@@ -192,6 +344,11 @@ export default function ResidenteHome({
   const [savingPass, setSavingPass] = useState(false);
   const [passError, setPassError] = useState<string | null>(null);
   const [passes, setPasses] = useState(initialPasses);
+  const [pasesDelServidor, setPasesDelServidor] = useState(initialPasses);
+  if (pasesDelServidor !== initialPasses) {
+    setPasesDelServidor(initialPasses);
+    setPasses(initialPasses);
+  }
   // Qué pase está mostrando su QR. Uno a la vez: el teléfono es chico y lo
   // que importa es el que la visita está por usar.
   const [qrAbierto, setQrAbierto] = useState<string | null>(null);
@@ -203,6 +360,7 @@ export default function ResidenteHome({
   const puedeGuardarPase = passName.trim().length >= 2 && normalizeRut(passRut).length >= 7;
 
   const encomiendasPendientes = encomiendas.filter((e) => e.status === "pendiente").length;
+  const encomiendasRecientes = encomiendas.filter((e) => e.retiradaReciente).length;
   const enInicio = pending.length + encomiendasPendientes;
 
   // ── Consulta periódica: el push despierta el teléfono, esto mantiene
@@ -216,15 +374,35 @@ export default function ResidenteHome({
     }
   }, []);
 
+  // ── En vivo ────────────────────────────────────────────────────────
+  // Antes solo se consultaban las visitas del citófono: las encomiendas, el
+  // historial y los pases se quedaban como estaban al abrir la app, y "ya la
+  // retiraron" no aparecía hasta cerrarla y volver a entrar. Ahora todo se
+  // trae de nuevo cuando:
+  //   · llega un push (el service worker le avisa a la página abierta),
+  //   · el residente vuelve a la app,
+  //   · y cada 20 segundos mientras la está mirando.
+  // Las visitas en el citófono siguen cada 5: ahí hay alguien esperando.
+  const refrescarTodo = useCallback(() => {
+    refresh();
+    router.refresh();
+  }, [refresh, router]);
+
   useEffect(() => {
     const id = setInterval(refresh, 5000);
-    const onVisible = () => document.visibilityState === "visible" && refresh();
+    const idTodo = setInterval(() => {
+      if (document.visibilityState === "visible") router.refresh();
+    }, 20000);
+    const onVisible = () => document.visibilityState === "visible" && refrescarTodo();
     document.addEventListener("visibilitychange", onVisible);
+    const dejarDeEscuchar = escucharPush(refrescarTodo);
     return () => {
       clearInterval(id);
+      clearInterval(idTodo);
       document.removeEventListener("visibilitychange", onVisible);
+      dejarDeEscuchar();
     };
-  }, [refresh]);
+  }, [refresh, refrescarTodo, router]);
 
   // Si tocan el timbre estando en otra pestaña, la pantalla salta a Inicio:
   // es lo único que no puede esperar a que el residente navegue solo.
@@ -277,6 +455,27 @@ export default function ResidenteHome({
     if (!hayPendientes && silenciado) setSilenciado(false);
   }
 
+  // La suscripción se vuelve a guardar cada vez que se abre la app. El
+  // navegador la renueva de vez en cuando, y la que falla una vez se borra
+  // del servidor: con el permiso ya dado, el cartel de "Activa los avisos" no
+  // volvía a salir y el teléfono se quedaba sin avisos sin que nadie lo
+  // supiera. Con el permiso dado no se le pregunta nada a la persona.
+  useEffect(() => {
+    if (vapidPublicKey && getPushPermission() === "granted") void activarPush(vapidPublicKey);
+  }, [vapidPublicKey]);
+
+  // Cuando una visita deja de estar esperando (respondiste acá, o la trajo
+  // resuelta el servidor), se cierra su alerta fija. Solo las que ya se
+  // vieron pendientes: una recién llegada puede adelantarse a la consulta y
+  // no hay que cerrarla antes de que aparezca en pantalla.
+  const pendientesVistas = useRef(new Set<string>());
+  useEffect(() => {
+    const ahora = new Set(pending.map((p) => p.id));
+    const resueltas = [...pendientesVistas.current].filter((id) => !ahora.has(id));
+    pendientesVistas.current = ahora;
+    if (resueltas.length > 0) void cerrarAvisos((tag) => resueltas.some((id) => tag === `req-${id}`));
+  }, [pending]);
+
   async function activarNotificaciones() {
     if (!vapidPublicKey) return;
     setActivando(true);
@@ -319,6 +518,10 @@ export default function ResidenteHome({
     // venía a buscar: el paso siguiente es mandárselo a la visita.
     setPasses((prev) => [res.pass!, ...prev]);
     setQrAbierto(res.pass.id);
+    // Si justo había un refresco en camino, traía la lista de antes del pase
+    // y lo borraba de la pantalla al llegar. Pedir uno nuevo deja ese viejo
+    // sin efecto: el router se queda con el último.
+    router.refresh();
     setPassName("");
     setPassRut("");
     setPassNote("");
@@ -332,8 +535,13 @@ export default function ResidenteHome({
     if (!res.ok) {
       setPasses(previo);
       setPassError(res.error ?? "No se pudo anular el pase");
+      return;
     }
+    // Igual que al crear: que un refresco viejo no lo traiga de vuelta.
+    router.refresh();
   }
+
+  const primerNombre = staffName.trim().split(/\s+/)[0] ?? "";
 
   async function salir() {
     const supabase = createSupabaseBrowser();
@@ -364,25 +572,17 @@ export default function ResidenteHome({
           borderBottom: "1px solid var(--px-line)",
         }}
       >
-        <div>
-          <div style={{ fontWeight: 700, fontSize: 20, letterSpacing: "-0.04em" }}>Portex</div>
+        {/* El nombre de la app ya está en el ícono del teléfono: arriba va
+            el residente y su departamento. Cerrar sesión se fue a Perfil;
+            acá quedaba a un toque distraído de sacarlo de la app. */}
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontWeight: 700, fontSize: 20, letterSpacing: "-0.04em" }}>
+            {primerNombre ? `Hola, ${primerNombre}` : "Portex"}
+          </div>
           <div style={{ ...MONO, marginTop: 2 }}>
             {(buildingName ?? "MI EDIFICIO").toUpperCase()} · {unit.unitCode}
           </div>
         </div>
-        <button
-          onClick={salir}
-          style={{
-            background: "transparent",
-            border: "1px solid var(--px-line)",
-            borderRadius: 999,
-            padding: "7px 13px",
-            ...MONO,
-            cursor: "pointer",
-          }}
-        >
-          SALIR
-        </button>
       </header>
 
       <div style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 560, margin: "0 auto" }}>
@@ -453,7 +653,7 @@ export default function ResidenteHome({
                 <p style={{ fontSize: 14, margin: "0 0 14px", color: "oklch(0.88 0.01 60)", lineHeight: 1.5 }}>
                   {pushState === "bloqueado"
                     ? "Tienes las notificaciones bloqueadas en este navegador. Habilítalas en los ajustes del sitio para enterarte cuando alguien llegue a buscarte."
-                    : "Sin esto solo te enteras si tienes la página abierta. Con esto suena el teléfono cuando alguien llega a buscarte."}
+                    : "Sin esto solo te enteras si tienes la app abierta. Con esto suena el teléfono cuando alguien llega a buscarte, te dejan una encomienda o la retiran."}
                 </p>
                 {pushState !== "bloqueado" && (
                   <button
@@ -515,11 +715,15 @@ export default function ResidenteHome({
 
             <AvisosDelEdificio avisos={avisos} />
 
-            <MisEncomiendas encomiendas={encomiendas} unitCode={unit.unitCode} />
+            <MisEncomiendas
+              encomiendas={encomiendas}
+              unitCode={unit.unitCode}
+              onVerHistorial={() => setTab("depto")}
+            />
 
             {/* Cuando no pasa nada, que se note que no pasa nada. Antes esta
                 pantalla mostraba secciones vacías una tras otra. */}
-            {pending.length === 0 && avisos.length === 0 && encomiendas.length === 0 && (
+            {pending.length === 0 && avisos.length === 0 && encomiendasPendientes === 0 && encomiendasRecientes === 0 && (
               <section style={{ ...CARD, textAlign: "center", padding: "36px 20px" }}>
                 <div style={{ fontSize: 30, marginBottom: 10 }}>🌿</div>
                 <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: "-0.02em" }}>
@@ -726,26 +930,44 @@ export default function ResidenteHome({
                   Entradas y salidas
                 </div>
                 <div style={{ fontSize: 13, color: "var(--px-mid)", marginBottom: 14 }}>
-                  Quién pasó por portería preguntando por tu departamento
+                  Todo lo que pasó por portería para tu departamento: visitas, entregas y retiros
                 </div>
 
+                {/* Agrupado por día: antes cada fila repetía la fecha y lo de
+                    hoy se perdía entre lo de hace tres meses. */}
                 <div style={{ display: "flex", flexDirection: "column" }}>
-                  {llegadas.map((l, i) => {
-                    const mov = MOVIMIENTO[l.type] ?? { verbo: "pasó", color: "var(--px-mid)" };
+                  {(verTodasLlegadas ? llegadas : llegadas.slice(0, LLEGADAS_A_LA_VISTA)).map((l, i, lista) => {
+                    const mov = movimiento(l);
+                    const retiro = esRetiro(l);
+                    const dia = diaDe(l.recordedAt);
+                    const nuevoDia = i === 0 || diaDe(lista[i - 1].recordedAt) !== dia;
+                    // En un retiro el contexto repite lo que ya dice el verbo.
+                    const detalle = retiro ? "" : detalleUtil(l.context);
                     return (
+                      <div key={l.id}>
+                        {nuevoDia && (
+                          <div
+                            style={{
+                              ...MONO,
+                              color: dia === hoy ? "var(--px-ink)" : "var(--px-mid)",
+                              padding: i === 0 ? "0 0 4px" : "16px 0 4px",
+                            }}
+                          >
+                            {tituloDia(dia, hoy, ayer).toUpperCase()}
+                          </div>
+                        )}
                       <div
-                        key={l.id}
                         style={{
                           display: "flex", alignItems: "center", justifyContent: "space-between",
                           gap: 12, padding: "11px 0",
-                          borderTop: i === 0 ? "none" : "1px solid var(--px-line2)",
+                          borderTop: nuevoDia ? "none" : "1px solid var(--px-line2)",
                         }}
                       >
                         <div style={{ minWidth: 0 }}>
                           <div style={{ fontSize: 15, fontWeight: 500 }}>{l.who}</div>
                           <div style={{ ...MONO, marginTop: 2 }}>
-                            {fecha(l.recordedAt)} · {hora(l.recordedAt)}
-                            {l.context ? ` · ${l.context}` : ""}
+                            {hora(l.recordedAt)}
+                            {detalle ? ` · ${detalle}` : ""}
                           </div>
                           {/* Con qué permiso entró: el pase que dejaste listo,
                               el citófono, o la portería. */}
@@ -759,9 +981,23 @@ export default function ResidenteHome({
                           {mov.verbo.toUpperCase()}
                         </span>
                       </div>
+                      </div>
                     );
                   })}
                 </div>
+                {llegadas.length > LLEGADAS_A_LA_VISTA && (
+                  <button
+                    onClick={() => setVerTodasLlegadas((v) => !v)}
+                    style={{
+                      width: "100%", marginTop: 8, padding: "12px",
+                      background: "transparent", border: "1px solid var(--px-line)",
+                      borderRadius: 12, font: "inherit", fontSize: 14, color: "var(--px-ink)",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {verTodasLlegadas ? "Ver menos" : `Ver ${llegadas.length - LLEGADAS_A_LA_VISTA} más`}
+                  </button>
+                )}
               </section>
             )}
 
@@ -792,9 +1028,13 @@ export default function ResidenteHome({
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontSize: 15, fontWeight: 500 }}>{r.visitor_name}</div>
                         <div style={{ ...MONO, marginTop: 2 }}>
-                          {fecha(r.created_at)} · {hora(r.created_at)}
-                          {r.responded_by_name ? ` · ${r.responded_by_name.toUpperCase()}` : ""}
+                          {tituloDia(diaDe(r.created_at), hoy, ayer)} · {hora(r.created_at)}
                         </div>
+                        {r.responded_by_name && (
+                          <div style={{ fontSize: 12, color: "var(--px-mid)", marginTop: 2 }}>
+                            Respondió {r.responded_by_name}
+                          </div>
+                        )}
                       </div>
                       <span style={{ ...MONO, color: estado.color, flexShrink: 0 }}>
                         {estado.label.toUpperCase()}
@@ -809,11 +1049,14 @@ export default function ResidenteHome({
 
         {/* ══ MI DEPTO ═════════════════════════════════════════════ */}
         {tab === "depto" && (
-          <MiEstacionamiento
-            spots={parkingSpots}
-            vehicles={vehicles}
-            residentId={unit.residentId}
-          />
+          <>
+            <MisEncomiendas encomiendas={encomiendas} unitCode={unit.unitCode} modo="historial" />
+            <MiEstacionamiento
+              spots={parkingSpots}
+              vehicles={vehicles}
+              residentId={unit.residentId}
+            />
+          </>
         )}
 
         {/* ══ PERFIL ═══════════════════════════════════════════════ */}
@@ -829,12 +1072,29 @@ export default function ResidenteHome({
               </section>
             )}
 
+            <button
+              onClick={salir}
+              style={{
+                width: "100%", padding: "14px",
+                background: "transparent", border: "1px solid var(--px-line)",
+                borderRadius: 12, font: "inherit", fontSize: 15,
+                color: "var(--px-alert)", cursor: "pointer",
+              }}
+            >
+              Cerrar sesión
+            </button>
+
             <div style={{ ...MONO, textAlign: "center", paddingTop: 4 }}>
               {staffName.toUpperCase()} · {units.map((u) => u.unitCode).join(" · ")}
             </div>
           </>
         )}
       </div>
+
+      <AvisosEnVivo
+        avisos={avisosEnVivo}
+        onCerrar={(id) => setAvisosEnVivo((prev) => prev.filter((a) => a.id !== id))}
+      />
 
       <TabsResidente activa={tab} onCambiar={setTab} pendientes={enInicio} />
     </div>
@@ -940,3 +1200,129 @@ function segundosRestantes(iso: string) {
   return Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 1000));
 }
 
+
+// ── Avisos dentro de la app ─────────────────────────────────────────
+
+const ICONO_AVISO: Record<AvisoEnVivo["tipo"], { fondo: string; trazo: React.ReactNode }> = {
+  retirada: {
+    fondo: "var(--px-ok)",
+    trazo: <path d="M5 10.5 8.5 14 15 6.5" />,
+  },
+  "llego-encomienda": {
+    fondo: "oklch(0.62 0.13 65)",
+    trazo: (
+      <>
+        <path d="M3.5 6.5 10 3l6.5 3.5v7L10 17l-6.5-3.5z" />
+        <path d="M3.5 6.5 10 10l6.5-3.5M10 10v7" />
+      </>
+    ),
+  },
+  "llego-visita": {
+    fondo: "var(--px-ink2)",
+    trazo: (
+      <>
+        <circle cx="10" cy="7" r="3" />
+        <path d="M4.5 17c0-3 2.4-5 5.5-5s5.5 2 5.5 5" />
+      </>
+    ),
+  },
+};
+
+/**
+ * Lo que pasó mientras mirabas la app, arriba y sin tapar nada importante.
+ * Se van solos; con un toque se cierran antes.
+ */
+function AvisosEnVivo({
+  avisos,
+  onCerrar,
+}: {
+  avisos: AvisoEnVivo[];
+  onCerrar: (id: string) => void;
+}) {
+  if (avisos.length === 0) return null;
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        position: "fixed",
+        top: "calc(10px + env(safe-area-inset-top, 0px))",
+        left: 12,
+        right: 12,
+        zIndex: 60,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 8,
+        pointerEvents: "none",
+      }}
+    >
+      {avisos.map((a) => {
+        const icono = ICONO_AVISO[a.tipo];
+        return (
+          <button
+            key={a.id}
+            onClick={() => onCerrar(a.id)}
+            className="px-aviso-vivo"
+            style={{
+              pointerEvents: "auto",
+              width: "100%",
+              maxWidth: 520,
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              padding: "12px 14px",
+              background: "var(--px-ink)",
+              color: "var(--px-bone)",
+              border: "none",
+              borderRadius: 16,
+              boxShadow: "0 14px 36px -14px rgba(20,15,8,0.55)",
+              font: "inherit",
+              textAlign: "left",
+              cursor: "pointer",
+            }}
+          >
+            <span
+              aria-hidden
+              style={{
+                flexShrink: 0,
+                width: 34,
+                height: 34,
+                borderRadius: 11,
+                background: icono.fondo,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="white" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                {icono.trazo}
+              </svg>
+            </span>
+            <span style={{ minWidth: 0, flex: 1 }}>
+              <span style={{ display: "block", fontSize: 15, fontWeight: 600, letterSpacing: "-0.01em" }}>
+                {a.titulo}
+              </span>
+              <span
+                style={{
+                  display: "block",
+                  fontSize: 13,
+                  color: "oklch(0.85 0.01 60)",
+                  marginTop: 1,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {a.detalle}
+              </span>
+            </span>
+            <span aria-label="Cerrar" style={{ flexShrink: 0, fontSize: 18, color: "oklch(0.75 0.01 60)", lineHeight: 1 }}>
+              ×
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

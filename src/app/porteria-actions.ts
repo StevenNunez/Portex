@@ -187,7 +187,7 @@ export async function registerEntry(
         parcel = { id: res.parcel.id };
         avisados = await notifyUnit(ctx.buildingId, input.unit, {
           title: `Llegó una encomienda · ${input.who}`,
-          body: `Está en portería. Para retirarla, el código es ${res.parcel.code}.`,
+          body: `Te espera en portería. Código de retiro: ${res.parcel.code.slice(0, 3)} ${res.parcel.code.slice(3)}.`,
           url: "/residente",
           tag: `parcel-${res.parcel.id}`,
         });
@@ -195,6 +195,31 @@ export async function registerEntry(
       }
     } catch {
       /* el paquete quedó en la bitácora aunque falle el aviso */
+    }
+  }
+
+  // Una visita que la portería dejó pasar sin que el departamento la
+  // autorizara por la app: ni pase ni citófono (le avisaron por teléfono, o
+  // el conserje la conoce). Es justo la que el residente más necesita saber:
+  // si no la esperaba, es el momento de decirlo. Con pase o citófono ya se
+  // avisa por esos caminos.
+  if (input.type === "in" && input.unit && !input.requestId && !input.authorizedBy) {
+    try {
+      const hora = new Date(row.recorded_at).toLocaleTimeString("es-CL", {
+        timeZone: "America/Santiago",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      avisados = await notifyUnit(ctx.buildingId, input.unit, {
+        title: `Llegó ${input.who}`,
+        body: `La portería lo registró para tu departamento a las ${hora}. Si no esperabas esta visita, avisa a conserjería.`,
+        url: "/residente",
+        tag: `llegada-${row.id}`,
+        ttl: 3600,
+      });
+    } catch {
+      /* el ingreso ya quedó registrado */
     }
   }
 

@@ -13,6 +13,13 @@ import { getActiveNotices } from "@/lib/avisos";
 import { getPerfil } from "@/lib/perfil";
 import ResidenteHome from "@/components/residente/ResidenteHome";
 import InstallApp from "@/components/InstallApp";
+import { daysAgoInChile, todayInChile } from "@/lib/fecha";
+import type { VisitPassRow } from "@/lib/citofono";
+
+function pasesVigentes(passes: VisitPassRow[]) {
+  const ahora = Date.now();
+  return passes.filter((p) => p.status === "activo" && new Date(p.valid_until).getTime() > ahora);
+}
 
 export const revalidate = 0;
 
@@ -70,7 +77,6 @@ export default async function ResidentePage() {
     ctx.buildingId ? getLlegadasParaUnidades(ctx.buildingId, unitCodes, 20) : Promise.resolve([]),
   ]);
 
-
   return (
     <>
     {/* El residente llega por la invitación, no por la landing: acá también
@@ -83,7 +89,12 @@ export default async function ResidentePage() {
       initialPending={pending}
       recent={recent}
       llegadas={llegadas}
-      passes={passes.filter((p) => p.status === "activo")}
+      // Un pase vence a las 23:59 de su día, pero su estado sigue diciendo
+      // "activo": sin mirar la hora, el de ayer aparecía como vigente, con
+      // su QR y todo.
+      passes={pasesVigentes(passes)}
+      hoy={todayInChile()}
+      ayer={daysAgoInChile(1)}
       vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ""}
       parkingSpots={spots}
       vehicles={vehicles}
@@ -109,6 +120,7 @@ export default async function ResidentePage() {
         pickedUpAt: p.picked_up_at,
         pickedUpBy: p.picked_up_by,
         pickupMethod: p.pickup_method,
+        retiradaReciente: p.retiradaReciente,
       }))}
     />
     </>

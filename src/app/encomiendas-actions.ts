@@ -15,6 +15,7 @@ import {
 } from "@/lib/encomiendas";
 import { getResidentIdsForProfile } from "@/lib/citofono";
 import { puedePorteria } from "@/lib/permisos";
+import { notifyUnit } from "@/lib/avisos";
 
 /**
  * Entrega de encomiendas y el escáner de portería.
@@ -117,8 +118,36 @@ export async function entregarEncomienda(input: {
 
   if (!res.ok) return { ok: false, error: res.error };
 
+  // El cierre del ciclo: al departamento le llega que su paquete ya salió de
+  // portería y quién se lo llevó. Sin esto, el residente que mandó a la nana
+  // a buscarlo no sabía si ya lo habían retirado hasta abrir la app — y ni
+  // abriéndola, porque la pantalla no se actualizaba. Lleva el mismo `tag`
+  // que el aviso de llegada: en la bandeja reemplaza al "llegó, el código es…"
+  // en vez de dejar los dos. Un aviso que no sale no deshace la entrega.
+  if (parcel.unit_code) {
+    try {
+      const hora = new Date().toLocaleTimeString("es-CL", {
+        timeZone: "America/Santiago",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      await notifyUnit(ctx.buildingId, parcel.unit_code, {
+        title: "Encomienda retirada",
+        body: `${parcel.courier ?? "Tu encomienda"} · la retiró ${nombre} a las ${hora}.`,
+        url: "/residente",
+        tag: `parcel-${parcel.id}`,
+        // Ya no hay nada esperando: no tiene sentido prender el punto rojo.
+        badge: false,
+      });
+    } catch {
+      /* la encomienda ya quedó entregada */
+    }
+  }
+
   revalidatePath("/conserje");
   revalidatePath("/admin/encomiendas");
+  revalidatePath("/residente");
   return { ok: true, method };
 }
 

@@ -56,6 +56,21 @@ export function startOfDayUtc(date: string): string {
   return new Date(utc).toISOString();
 }
 
+/**
+ * El último instante de hoy en Chile (23:59:59.999), como `Date`.
+ *
+ * Es lo que dura un pase "para hoy". Antes se calculaba con `setHours` del
+ * servidor, que en Vercel corre en UTC: el pase vencía a las 20:59 de Chile
+ * y, creado después de las 21:00, quedaba válido hasta el día siguiente.
+ * Mañana se saca sumando un día a la fecha, no 24 horas, porque el día del
+ * cambio de horario dura 23 o 25.
+ */
+export function endOfTodayUtc(now: Date = new Date()): Date {
+  const [y, m, d] = todayInChile(now).split("-").map(Number);
+  const manana = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+  return new Date(new Date(startOfDayUtc(manana)).getTime() - 1);
+}
+
 /** La hora (0–23) en que ocurrió algo, leída en Chile. */
 export function hourInChile(iso: string): number {
   return Number(

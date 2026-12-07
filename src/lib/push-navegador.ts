@@ -99,3 +99,20 @@ export function escucharPush(alLlegar: () => void): () => void {
   navigator.serviceWorker.addEventListener("message", manejar);
   return () => navigator.serviceWorker.removeEventListener("message", manejar);
 }
+
+/**
+ * Cierra las notificaciones de Portex que ya no corresponden. La alerta del
+ * citófono se queda fija hasta que la tocan: si se respondió desde la app,
+ * seguía ahí diciendo "pide autorización para subir".
+ */
+export async function cerrarAvisos(corresponde: (tag: string) => boolean): Promise<void> {
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) return;
+    const avisos = await reg.getNotifications();
+    for (const n of avisos) if (corresponde(n.tag)) n.close();
+  } catch {
+    /* no hay nada que cerrar */
+  }
+}

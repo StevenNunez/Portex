@@ -18,7 +18,7 @@ import {
   type VisitPassRow,
 } from "@/lib/citofono";
 import { normalizeRut } from "@/lib/rut";
-import { startOfDayUtc, todayInChile } from "@/lib/fecha";
+import { endOfTodayUtc, startOfDayUtc, todayInChile } from "@/lib/fecha";
 import { addVehicle, cancelLoan, lendSpot, removeVehicle } from "@/lib/parking";
 import { esLimiteDeEnvio, fallo } from "@/lib/errores-servidor";
 import { getSesion } from "@/lib/sesion";
@@ -154,10 +154,20 @@ export async function createAccessRequest(input: {
   const profileIds = (members ?? []).map((m) => m.profile_id);
   await sendPushToProfiles(profileIds, {
     title: `${input.visitorName} está en portería`,
-    body: `${input.unitCode} · pide autorización para subir. Toca para responder.`,
+    body: `${input.unitCode} · pide autorización para subir.`,
     url: "/residente",
     tag: `req-${data.id}`,
     requireInteraction: true,
+    // Se responde desde la misma alerta, sin abrir la app (en Android; en
+    // el iPhone el toque abre la app como siempre).
+    actions: [
+      { action: "aprobar", title: "Autorizar" },
+      { action: "rechazar", title: "No autorizar" },
+    ],
+    requestId: data.id,
+    visitante: input.visitorName,
+    // Pasado el plazo la visita ya no está esperando: no sirve que llegue tarde.
+    ttl: REQUEST_TIMEOUT_SECONDS + 30,
   });
 
   return { ok: true, requestId: data.id, expiresAt };
@@ -221,7 +231,20 @@ export async function pollAccessRequest(
   // Vencerla en el momento que corresponde, no cuando alguien pase a mirar
   if (req.status === "pendiente" && new Date(req.expires_at).getTime() < Date.now()) {
     const db = createServiceClient();
-    await db.from("access_requests").update({ status: "vencida" }).eq("id", requestId);
+    const { data: cerradas } = await db
+      .from("access_requests")
+      .update({ status: "vencida" })
+      .eq("id", requestId)
+      .eq("status", "pendiente")
+      .select("id");
+    // Solo quien la cerró avisa: la portería consulta seguido y no puede
+    // mandar el mismo aviso dos veces.
+    if (cerradas?.length) {
+      await cerrarAvisoCitofono(req.resident_id, requestId, {
+        title: `${req.visitor_name} · sin respuesta`,
+        body: "Nadie alcanzó a responder. Si lo esperabas, avisa a conserjería.",
+      });
+    }
     return { status: "vencida", respondedBy: null };
   }
 
@@ -294,14 +317,68 @@ export async function cancelAccessRequest(requestId: string): Promise<{ ok: bool
   if (!ctx?.buildingId) return { ok: false };
 
   const db = createServiceClient();
-  await db
+  const { data: cerradas } = await db
     .from("access_requests")
     .update({ status: "vencida" })
     .eq("id", requestId)
     .eq("building_id", ctx.buildingId)
-    .eq("status", "pendiente");
+    .eq("status", "pendiente")
+    .select("resident_id, visitor_name");
+
+  const req = cerradas?.[0];
+  if (req) {
+    await cerrarAvisoCitofono(req.resident_id, requestId, {
+      title: `${req.visitor_name} ya no está esperando`,
+      body: `La portería cerró el aviso a las ${horaChile()}.`,
+    });
+  }
 
   return { ok: true };
+}
+
+function horaChile(d: Date = new Date()) {
+  return d.toLocaleTimeString("es-CL", {
+    timeZone: "America/Santiago",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}
+
+/**
+ * La alerta del citófono se queda en pantalla hasta que alguien la toca. Si
+ * la resolvió otro —tu pareja ya autorizó, la portería canceló, se acabó el
+ * plazo—, en los demás teléfonos seguía diciendo "toca para responder".
+ * Ahora se reemplaza en silencio (mismo `tag`) por cómo terminó.
+ *
+ * Quien respondió desde su teléfono no lo recibe: ahí la cierra la app o el
+ * botón de la misma alerta. Un aviso que no sale no deshace nada.
+ */
+async function cerrarAvisoCitofono(
+  residentId: string | null,
+  requestId: string,
+  aviso: { title: string; body: string },
+  excepto?: string
+) {
+  if (!residentId) return;
+  try {
+    const db = createServiceClient();
+    const { data: members } = await db
+      .from("resident_members")
+      .select("profile_id")
+      .eq("resident_id", residentId);
+    const ids = (members ?? []).map((m) => m.profile_id).filter((id) => id !== excepto);
+    await sendPushToProfiles(ids, {
+      ...aviso,
+      url: "/residente",
+      tag: `req-${requestId}`,
+      silent: true,
+      badge: false,
+      ttl: 600,
+    });
+  } catch {
+    /* la solicitud ya quedó resuelta */
+  }
 }
 
 // ── Lado residente ────────────────────────────────────────────────
@@ -340,6 +417,15 @@ export async function respondAccessRequest(
     .eq("status", "pendiente");
 
   if (error) return { ok: false, error: await fallo("respondAccessRequest", error) };
+
+  await cerrarAvisoCitofono(
+    req.resident_id,
+    requestId,
+    decision === "aprobada"
+      ? { title: `${req.visitor_name} · autorizado`, body: `Lo autorizó ${ctx.name} a las ${horaChile()}.` }
+      : { title: `${req.visitor_name} · no autorizado`, body: `${ctx.name} respondió que no a las ${horaChile()}.` },
+    ctx.userId
+  );
   return { ok: true };
 }
 
@@ -381,7 +467,7 @@ export async function createVisitPass(input: {
 
   const validUntil = input.hours
     ? new Date(Date.now() + input.hours * 3600 * 1000)
-    : endOfToday();
+    : endOfTodayUtc();
 
   const db = createServiceClient();
   const { data: building } = await db
@@ -424,12 +510,6 @@ export async function createVisitPass(input: {
   }
 
   return { ok: false, error: "No se pudo generar un código libre. Intenta de nuevo." };
-}
-
-function endOfToday() {
-  const d = new Date();
-  d.setHours(23, 59, 59, 999);
-  return d;
 }
 
 export async function revokeVisitPass(passId: string): Promise<{ ok: boolean; error?: string }> {
@@ -487,7 +567,7 @@ export async function sendTestPush(): Promise<{ ok: boolean; sent: number }> {
   if (!ctx) return { ok: false, sent: 0 };
   const res = await sendPushToProfiles([ctx.userId], {
     title: "Portex está listo",
-    body: "Vas a recibir las autorizaciones de visita acá.",
+    body: "Te avisamos acá cuando alguien te busque en portería, llegue una encomienda o haya un aviso del edificio.",
     url: "/residente",
     tag: "test",
   });
@@ -792,6 +872,8 @@ async function avisarLlegadaAlResidente(input: {
       // Sin `tag` fijo: dos visitas seguidas son dos avisos, no uno que pisa
       // al otro. Que llegó el técnico no borra que llegó tu hermana.
       tag: `llegada-${Date.now()}`,
+      // Una hora: más tarde "ya va subiendo" deja de ser cierto.
+      ttl: 3600,
       // No es urgente como el citófono: ya está autorizado, es un aviso.
       requireInteraction: false,
     });
